@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# Portfolio site at rayhanson.tech: static HTML, CSS and JavaScript on GitHub Pages, with a WebGL scene. No
+# server, no accounts, no stored user data.
+# Reviews are limited to breaking bugs and serious, realistically exploitable security problems.
+
+language: en-US
+
+reviews:
+  profile: chill
+  poem: false
+  auto_review:
+    enabled: true
+
+  # Not reviewed: lockfiles, build output, generated and vendored code, images and other assets.
+  path_filters:
+    - "!assets/**"
+    - "!projects/**/media/**"
+    - "!node_modules/**"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.jpeg"
+    - "!**/*.gif"
+    - "!**/*.webp"
+    - "!**/*.avif"
+    - "!**/*.ico"
+    - "!**/*.icns"
+    - "!**/*.tiff"
+    - "!**/*.bmp"
+    - "!**/*.svg"
+    - "!**/*.mp3"
+    - "!**/*.wav"
+    - "!**/*.m4a"
+    - "!**/*.ogg"
+    - "!**/*.mp4"
+    - "!**/*.webm"
+    - "!**/*.mov"
+    - "!**/*.pdf"
+    - "!**/*.docx"
+    - "!**/*.pptx"
+    - "!**/*.woff"
+    - "!**/*.woff2"
+    - "!**/*.ttf"
+    - "!**/*.otf"
+
+  path_instructions:
+    - path: "**/*"
+      instructions: |-
+        Comment ONLY on:
+        (1) Bugs that break or will break the system: build failures, crashes, panics, data corruption,
+        deadlocks, wrong results, swallowed errors that hide failures.
+        (2) Serious, realistically exploitable security vulnerabilities that could harm users or the owner:
+        SQL/command/code injection, XSS, broken authentication or access control, exposed or hardcoded secrets,
+        path traversal, SSRF, unsafe deserialization, remote code execution, or anything that lets an attacker
+        steal, change or delete data or take over the system.
+        Stay SILENT on: style, naming, formatting, docs, refactors, performance nitpicks, 'consider'
+        suggestions, generic best practices, theoretical issues with no realistic attack path, and features that
+        collect, record or store data (audio, voice, camera, images, files, memories, logs) when that is what
+        the feature is for. If a finding would not break the system and could not realistically be exploited to
+        hurt someone, do not post it.
+
+    - path: "download.js"
+      instructions: |-
+        Rewrites the "Download for Mac" buttons to the release file reported by the GitHub API. A visitor
+        downloads and opens whatever this links to. Flag:
+        - Any weakening of the checks that keep the link on https://github.com/<this repo>/releases/download/
+          and ending in .dmg.
+        - API data placed into the page as HTML instead of text.
+        - A failure path that leaves the button broken instead of falling back to the release page.
+
+    - path: "projects/gymlog/prototype.html"
+      instructions: |-
+        An interactive prototype that builds HTML strings and assigns them to innerHTML, including text the
+        visitor types into the search box. Flag DOM XSS: typed text, URL data or stored data reaching innerHTML
+        without escaping.
+
+    - path: "{home,lift,navigation,script,grip,scene}.js"
+      instructions: |-
+        Page behaviour and the WebGL scene. Flag:
+        - DOM XSS: innerHTML or insertAdjacentHTML given anything from the URL, the hash, fetched data or
+          attributes that are not fixed in the page.
+        - An uncaught error that leaves the page blank or the navigation dead; the site must still work without
+          WebGL and without JavaScript.
+        - A render loop that keeps running after motion is paused or the tab is hidden.
+
+    - path: "**/*.html"
+      instructions: |-
+        Static pages. Flag:
+        - A third-party script added from a host the owner does not control, or loaded unpinned.
+        - API keys, tokens or other secrets in markup or inline scripts.
+        - Inline handlers or scripts that use data from the URL.
+        - Forms or links that send visitor data to a third party.
+        - Invalid JSON in a JSON-LD block, and links or asset paths that do not exist.
+        - A meta refresh or redirect whose target is not one of the owner's own addresses.
+
+    - path: "{CNAME,robots.txt,sitemap.xml,site.webmanifest,llms.txt}"
+      instructions: |-
+        Site plumbing. Flag a changed or removed CNAME (it takes the site off its domain and can let someone
+        else claim it), and robots, sitemap or manifest entries that are malformed or point at pages that do not
+        exist.
+
+    - path: "*.txt"
+      instructions: |-
+        The file with a long hexadecimal name is the IndexNow key. It is public by design and is not a leaked
+        secret; do not flag it.
+
+    - path: "tests/**"
+      instructions: |-
+        Test code. Flag only tests that are broken (cannot compile or run, or assert the wrong thing) and tests
+        that pass falsely (assertions that can never fail, tests that are skipped, tests that do not exercise
+        the code they name).
+        Ignore unwrap(), expect() and panics in tests: a panic is how a test fails.
+
+    - path: "**/*.{js,mjs}"
+      instructions: |-
+        JavaScript and TypeScript. Flag:
+        - Promises whose rejection is never handled where that crashes the page or silently drops work.
+        - XSS: innerHTML, insertAdjacentHTML, document.write or dangerouslySetInnerHTML given anything that is
+          not a fixed string.
+        - Injection of untrusted text into URLs, CSS selectors, shell commands or file paths.
+        - eval, new Function, or setTimeout/setInterval called with a string.
