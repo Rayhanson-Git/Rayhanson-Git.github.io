@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="900" viewBox="0 0 560 900" role="img" aria-labelledby="t d">
+<title id="t">The waymark band, part by part</title>
+<desc id="d">The folded band reads: an up arrow, Progress, ten pills with six lit lime and four dim violet, then 3/5 · 60% · next: add login form. The arrow toggles the band open or folded; the pills are done divided by total times ten, rounded; 3/5 is done of total; 60% is the rounded percent; next is the first open item, or the lowest-numbered open ticket, and the line ends with all done when nothing is open. Opened, the band lists the plan above the Progress line: PLAN.md, then set up repo, add license and add README ticked, add login form and deploy still open, nested by indent.</desc>
+<style>
+text { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; fill: #EDEAF5; }
+.m { font-family: ui-monospace, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; white-space: pre; }
+.t { font-size: 30px; font-weight: 700; }
+.st { font-size: 16px; fill: #9C95B8; }
+.h { font-size: 15px; fill: #8A84AA; font-weight: 600; }
+.bt { font-size: 18px; font-weight: 700; }
+.bl { font-size: 15px; fill: #9C95B8; }
+.bm { font-size: 15px; fill: #9C95B8; font-family: ui-monospace, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; white-space: pre; }
+.lab { font-size: 15px; fill: #9C95B8; }
+.labk { font-size: 15px; fill: #C8F25A; }
+.no { font-size: 15px; fill: #EDEAF5; }
+</style>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A1630"/><stop offset="1" stop-color="#0E0C17"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.0" markerHeight="7.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9C95B8"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.0" markerHeight="7.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C8F25A"/></marker>
+</defs>
+<rect width="560" height="900" rx="28" fill="url(#g)"/>
+<text x="32" y="58" class="t">The band, part by part</text>
+<text class="m" x="32" y="116" font-size="22" style="fill:#9C95B8">▲</text><text class="m" x="60" y="116" font-size="22" font-weight="700">Progress</text>
+<text x="32" y="150" font-size="21" style="fill:#9C95B8">the toggle: ▲ opens the plan, ▼ folds it</text>
+<rect x="32" y="190" width="208" height="28" rx="8" fill="#12101C"/>
+<rect x="38" y="196" width="16" height="16" rx="8" fill="#C8F25A"/>
+<rect x="58" y="196" width="16" height="16" rx="8" fill="#C8F25A"/>
+<rect x="78" y="196" width="16" height="16" rx="8" fill="#C8F25A"/>
+<rect x="98" y="196" width="16" height="16" rx="8" fill="#C8F25A"/>
+<rect x="118" y="196" width="16" height="16" rx="8" fill="#C8F25A"/>
+<rect x="138" y="196" width="16" height="16" rx="8" fill="#C8F25A"/>
+<rect x="158" y="196" width="16" height="16" rx="8" fill="#3A3554"/>
+<rect x="178" y="196" width="16" height="16" rx="8" fill="#3A3554"/>
+<rect x="198" y="196" width="16" height="16" rx="8" fill="#3A3554"/>
+<rect x="218" y="196" width="16" height="16" rx="8" fill="#3A3554"/>
+<text x="32" y="246" font-size="21" style="fill:#9C95B8">ten pills: done ÷ total × 10;</text>
+<text x="32" y="274" font-size="21" style="fill:#9C95B8">lime done, dim violet still to go</text>
+<text class="m" x="32" y="332" font-size="22" style="fill:#9C95B8">3/5 · 60%</text>
+<text x="32" y="366" font-size="21" style="fill:#9C95B8">done of total, and the percent, rounded</text>
+<text class="m" x="32" y="428" font-size="22" style="fill:#9C95B8">next: <tspan style="fill:#EDEAF5">add login form</tspan></text>
+<text x="32" y="462" font-size="21" style="fill:#9C95B8">the first open item, or the lowest open</text>
+<text x="32" y="490" font-size="21" style="fill:#9C95B8">ticket; “all done” when none is left</text>
+<rect x="24" y="540" width="512" height="330" rx="14" fill="#0A0912" stroke="#2A2540" stroke-width="1.8"/>
+<text x="48" y="580" font-size="21" font-weight="600" style="fill:#8A84AA">Opened</text>
+<g class="m" font-size="21">
+<text x="48" y="624" style="fill:#8A84AA">PLAN.md</text>
+<text x="72" y="654" style="fill:#C8F25A">✓</text><text x="96" y="654" style="fill:#9C95B8">set up repo</text>
+<text x="96" y="684" style="fill:#C8F25A">✓</text><text x="120" y="684" style="fill:#9C95B8">add license</text>
+<text x="96" y="714" style="fill:#C8F25A">✓</text><text x="120" y="714" style="fill:#9C95B8">add README</text>
+<text x="72" y="744" style="fill:#9C95B8">○</text><text x="96" y="744" style="fill:#EDEAF5">add login form</text>
+<text x="72" y="774" style="fill:#9C95B8">○</text><text x="96" y="774" style="fill:#EDEAF5">deploy</text>
+<text x="48" y="820" style="fill:#9C95B8">▼</text><text x="76" y="820" font-weight="700">Progress</text>
+</g>
+<rect x="190" y="802" width="160" height="24" rx="7" fill="#12101C"/>
+<rect x="196" y="807" width="13" height="13" rx="6.5" fill="#C8F25A" transform="translate(0 0)"/>
+<rect x="196" y="807" width="13" height="13" rx="6.5" fill="#C8F25A" transform="translate(15 0)"/>
+<rect x="196" y="807" width="13" height="13" rx="6.5" fill="#C8F25A" transform="translate(30 0)"/>
+<rect x="196" y="807" width="13" height="13" rx="6.5" fill="#C8F25A" transform="translate(45 0)"/>
+<rect x="196" y="807" width="13" height="13" rx="6.5" fill="#C8F25A" transform="translate(60 0)"/>
+<rect x="196" y="807" width="13" height="13" rx="6.5" fill="#C8F25A" transform="translate(75 0)"/>
+<rect x="196" y="807" width="13" height="13" rx="6.5" fill="#3A3554" transform="translate(90 0)"/>
+<rect x="196" y="807" width="13" height="13" rx="6.5" fill="#3A3554" transform="translate(105 0)"/>
+<rect x="196" y="807" width="13" height="13" rx="6.5" fill="#3A3554" transform="translate(120 0)"/>
+<rect x="196" y="807" width="13" height="13" rx="6.5" fill="#3A3554" transform="translate(135 0)"/>
+<line x1="48" y1="842" x2="512" y2="842" stroke="#2A2540" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,50 @@
+/* waymark's own pieces. The shell comes from the shared case-study styles; waymark's lime and ink stay inside its pictures. */
+
+/* Maps with a tall phone version: the picture swaps below 48rem, so nothing scrolls sideways */
+.wm-map { margin: 0; }
+.wm-map img, .wm-flow { display: block; width: 100%; height: auto; }
+.wm-flow-n { display: none; }
+.wm-map figcaption { margin-top: var(--space-sm); }
+.project-meta dd { text-wrap: balance; }
+/* The subtitle's second line wraps into even halves, never one or two stranded words */
+.wm-balance { display: inline-block; text-wrap: balance; }
+/* A hyphenated word never splits at its hyphen */
+.wm-nb { white-space: nowrap; }
+.wm-intro { max-width: 38rem; color: var(--color-ink-2); }
+/* Command blocks sit straight in the tile here, not in a list item, so the tile must let them scroll instead of widening */
+.case-copy > * { min-width: 0; }
+.case-copy h3 { margin-top: var(--space-sm); }
+.case-copy h3:first-child { margin-top: 0; }
+
+/* Short code in running text stays on one line, so a path or a checkbox never splits */
+:is(.case-copy p, .facts dd, .decision p, .wm-intro) code { white-space: nowrap; }
+/* The copy button sits in a strip above the first line instead of over it */
+.code pre { padding-top: calc(var(--space-xs) * 2 + 28px); padding-right: var(--space-md); }
+@media (pointer: coarse) { .code pre { padding-top: calc(var(--space-xs) * 2 + 44px); } }
+/* A sentence meant to be pasted wraps at spaces instead of scrolling */
+pre.wm-wrap { white-space: pre-wrap; }
+
+/* The walk-through under a full-width map: two columns of text on a wide screen, one on a phone */
+.wm-walk { display: block; columns: 2 22rem; column-gap: var(--gap-columns); }
+.wm-walk > * { margin: 0 0 var(--space-md); }
+.wm-walk > :last-child { margin-bottom: 0; }
+.wm-walk > :is(.lead, .flow-strip) { column-span: all; }
+.wm-walk > .flow-strip { margin-top: var(--space-sm); }
+.wm-walk > p:not([class]) { break-inside: avoid; }
+
+/* Six cards per grid here: a wider minimum keeps them in even rows of three, two or one */
+.decision-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(20rem, 30%)), 1fr)); }
+
+/* One button pauses or plays the loop drawing; it shows what a press will do */
+.loop-all .icon--play, .loop-all[data-state="paused"] .icon--pause { display: none; }
+.loop-all[data-state="paused"] .icon--play { display: inline-block; }
+
+@media (min-width: 46.01rem) {
+  .wm-map ~ .facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); }
+}
+
+@media (max-width: 48rem) {
+  .wm-map img, .wm-flow { max-width: 32rem; margin-inline: auto; }
+  .wm-flow-w { display: none; }
+  .wm-flow-n { display: block; }
+}

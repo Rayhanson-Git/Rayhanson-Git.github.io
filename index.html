@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=switzer@400,500&display=swap">
   <link rel="preload" as="style" href="tokens.css?v=20261116a">
   <link rel="preload" as="style" href="base.css?v=20261116a">
-  <link rel="stylesheet" href="home.css?v=20261118d">
+  <link rel="stylesheet" href="home.css?v=20261202a">
   <script>document.documentElement.classList.add('js');</script>
   <script src="scene.js?v=20261114x" defer></script>
   <script src="grip.js?v=20261118b" defer></script>
@@ -93,6 +93,7 @@
           <a class="web__node" href="#neon-orbit" data-node="neon" data-x="0.98" data-y="0.76" data-r="0.1" data-links="orbit"><span class="web__label">Neon Orbit Arcade</span></a>
           <a class="web__node" href="#orbit-playground" data-node="orbit" data-x="0.44" data-y="0.74" data-r="0.09" data-links="wasp"><span class="web__label">Orbit Playground</span></a>
           <a class="web__node" href="#wasp-dodge" data-node="wasp" data-x="0.1" data-y="0.5" data-r="0.09"><span class="web__label">Wasp Dodge+</span></a>
+          <a class="web__node" href="#waymark" data-node="waymark" data-x="-0.15" data-y="0.18" data-r="0.08" data-links="enigma"><span class="web__label">waymark</span></a>
         </nav>
       </div>
     </section>
@@ -345,6 +346,22 @@
       </div>
     </section>
 
+    <section class="panel" id="waymark" data-focus="waymark" data-zoom="2" data-at="0.74,0.5">
+      <div class="container">
+        <div class="head head--small" data-reveal>
+          <h2>For Claude Code</h2>
+          <p class="note">Tools I’ve made for working in Claude Code.</p>
+        </div>
+        <article class="aside card" data-tilt data-reveal>
+          <img class="aside__mark" src="projects/waymark/media/logo.svg" width="256" height="256" alt="" loading="lazy">
+          <h3>waymark</h3>
+          <p class="meta">Claude Code mod, 2026</p>
+          <p>I built waymark to show a project’s progress in one line above the Claude Code prompt, with ten pills, a count, and the next open item. It reads local tickets or a checklist such as PLAN.md, and asks Claude to keep the plan current.</p>
+          <p class="links"><a href="projects/waymark/">View the waymark case study</a><a href="https://github.com/Rayhanson-Git/waymark" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>waymark on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </article>
+      </div>
+    </section>
+
     <section class="panel" id="tesseract" data-focus="tesseract" data-zoom="2" data-at="0.74,0.5">
       <div class="container">
         <div class="head head--small" data-reveal>
@@ -445,7 +462,7 @@
           <p class="lead" data-reveal style="--i:1">I don’t ship what I don’t understand. I design the architecture, get my hands dirty in the code, and take systems apart until I know exactly why they work, down to the data model and how they behave when something fails. AI speeds up the routine work. The parts that need real care, I write myself. Every call is mine, and nothing goes out until it meets my standard and passes the tests I wrote.</p>
           <dl class="facts card" data-tilt data-reveal style="--i:2">
             <div><dt>AI systems and agents</dt><dd>MCP servers, multi-agent setups across Claude Code, Codex, and OpenClaw, hybrid retrieval, knowledge graphs, and evaluation sets. Shown in Enigma MCP.</dd></div>
-            <div><dt>What my projects are built in</dt><dd>Rust for Enigma MCP. Swift with AppKit and SwiftUI for Stanza. TypeScript and React with Next.js for JimBro and LeaveBy. Python for the Tesseract contribution. React, Three.js, and p5.js for the creative pieces.</dd></div>
+            <div><dt>What my projects are built in</dt><dd>Rust for Enigma MCP. Swift with AppKit and SwiftUI for Stanza. TypeScript and React with Next.js for JimBro and LeaveBy. TypeScript for waymark. Python for the Tesseract contribution. React, Three.js, and p5.js for the creative pieces.</dd></div>
             <div><dt>Product design</dt><dd>Flows, wireframes, and interactive prototypes, through to live web apps that keep their data on your device. Shown in GymLog, LeaveBy, and JimBro.</dd></div>
             <div><dt>Creative code</dt><dd>Webcam gesture tracking, generative visuals, real-time shaders, and browser games. Shown in Gesture Particles, Virtual Theremin, and the living web behind this page.</dd></div>
             <div><dt>Media</dt><dd>Graphic design, sound design in Adobe Audition, photography, and video editing. Shown in Studio Apartment Evening and the Devil May Cry GMV.</dd></div>
@@ -492,6 +509,7 @@
           <li><a href="projects/neon-orbit/">Neon Orbit Arcade</a></li>
           <li><a href="projects/orbit-playground/">Orbit Playground</a></li>
           <li><a href="projects/wasp-dodge/">Wasp Dodge+</a></li>
+          <li><a href="projects/waymark/">waymark</a></li>
         </ul>
       </nav>
       <nav class="footer__col" aria-label="Creative work">

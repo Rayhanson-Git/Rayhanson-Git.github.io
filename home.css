@@ -227,6 +227,11 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .aside h3, .head--small h2, .film-card h2 { font-size: var(--text-title); line-height: 1.2; }
 .aside { display: grid; gap: var(--space-xs); max-width: 26rem; padding: var(--space-lg); font-size: var(--text-sm); }
 .panel__text--wide { gap: var(--space-lg); }
+/* waymark's card: wider and shorter than an aside, with its mark beside the text; stacked again on a phone */
+#waymark .aside { max-width: var(--tile); grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-md); }
+#waymark .aside > * { grid-column: 2; }
+#waymark .aside__mark { grid-column: 1; grid-row: 1 / span 4; width: 3rem; height: 3rem; }
+@media (max-width: 40rem) { #waymark .aside { grid-template-columns: minmax(0, 1fr); } #waymark .aside > *, #waymark .aside__mark { grid-column: 1; grid-row: auto; } }
 html:not(.webgl) .panel__text { max-width: none; }
 
 .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }

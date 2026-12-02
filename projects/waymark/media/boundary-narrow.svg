@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1140" viewBox="0 0 720 1140" role="img" aria-labelledby="t d">
+<title id="t">What waymark can touch</title>
+<desc id="d">waymark reads plan files inside the project folder and nothing else: PLAN.md, ROADMAP.md, TODO.md, docs/PLAN.md, ticket files under .scratch, or the planFile path. Each checklist path and folder passes three checks: it must be a plain relative path, so an empty path, /etc/hosts, ../x.md, docs/../../x.md, C:\x.md and \\server\x.md are refused; its real path is resolved, following symbolic links; and the real path must still start with the project folder’s real path. Ticket files are read from folders that passed, and linked entries in a listing are skipped. waymark never writes or edits a file, makes a network call, starts a process or calls a model; its only addition to what Claude sees is the plan-sync note.</desc>
+<style>
+text { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; fill: #EDEAF5; }
+.m { font-family: ui-monospace, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; white-space: pre; }
+.t { font-size: 38px; font-weight: 700; }
+.st { font-size: 29px; fill: #9C95B8; }
+.h { font-size: 27px; fill: #8A84AA; font-weight: 600; }
+.bt { font-size: 32px; font-weight: 700; }
+.bl { font-size: 27px; fill: #9C95B8; }
+.bm { font-size: 27px; fill: #9C95B8; font-family: ui-monospace, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; white-space: pre; }
+.lab { font-size: 27px; fill: #9C95B8; }
+.labk { font-size: 27px; fill: #C8F25A; }
+.no { font-size: 27px; fill: #EDEAF5; }
+</style>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A1630"/><stop offset="1" stop-color="#0E0C17"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12.6" markerHeight="12.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9C95B8"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12.6" markerHeight="12.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C8F25A"/></marker>
+</defs>
+<rect width="720" height="1140" rx="50" fill="url(#g)"/>
+<text x="40" y="78" class="t">What waymark can touch</text>
+<text x="40" y="122" class="st">Plan files in the project, read only.</text>
+<rect x="40" y="150" width="640" height="250" rx="25" fill="#0A0912" stroke="#C8F25A" stroke-width="2"/>
+<text x="64" y="204" class="bt">The project folder</text>
+<text x="64" y="251" class="bm" style="fill:#EDEAF5" xml:space="preserve">PLAN.md  ROADMAP.md</text>
+<text x="64" y="291" class="bm" style="fill:#EDEAF5" xml:space="preserve">TODO.md  docs/PLAN.md</text>
+<text x="64" y="331" class="bm" style="fill:#EDEAF5" xml:space="preserve">.scratch/ tickets</text>
+<text x="64" y="371" class="bl">or the planFile path</text>
+<path d="M360,404 L360,456" fill="none" stroke="#C8F25A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#ak)"/>
+<text x="380" y="440" class="labk">only what passes</text>
+<rect x="40" y="460" width="640" height="360" rx="25" fill="#0A0912" stroke="#2A2540" stroke-width="1.8"/>
+<text x="64" y="514" class="bt">Paths checked by place()</text>
+<circle cx="84" cy="563" r="20" fill="#C8F25A"/>
+<text x="84" y="572" text-anchor="middle" font-size="24" font-weight="700" style="fill:#12101C">1</text>
+<text x="120" y="572" class="bl" style="fill:#EDEAF5">plain relative: no /, C: or ..</text>
+<circle cx="84" cy="623" r="20" fill="#C8F25A"/>
+<text x="84" y="632" text-anchor="middle" font-size="24" font-weight="700" style="fill:#12101C">2</text>
+<text x="120" y="632" class="bl" style="fill:#EDEAF5">real path resolved (links)</text>
+<circle cx="84" cy="683" r="20" fill="#C8F25A"/>
+<text x="84" y="692" text-anchor="middle" font-size="24" font-weight="700" style="fill:#12101C">3</text>
+<text x="120" y="692" class="bl" style="fill:#EDEAF5">still inside the folder</text>
+<text x="64" y="752" class="bl">Tickets come from folders that passed;</text>
+<text x="64" y="792" class="bl">linked entries are skipped.</text>
+<rect x="40" y="850" width="640" height="260" rx="25" fill="#0A0912" stroke="#2A2540" stroke-width="1.8"/>
+<text x="64" y="904" class="bt">Never</text>
+<circle cx="80" cy="951" r="16" fill="none" stroke="#9C95B8" stroke-width="2"/>
+<path d="M72.8,943.8 L87.2,958.2 M87.2,943.8 L72.8,958.2" stroke="#9C95B8" stroke-width="2" stroke-linecap="round"/>
+<text x="108" y="960" class="bl" style="fill:#EDEAF5">file writes</text>
+<circle cx="396" cy="951" r="16" fill="none" stroke="#9C95B8" stroke-width="2"/>
+<path d="M388.8,943.8 L403.2,958.2 M403.2,943.8 L388.8,958.2" stroke="#9C95B8" stroke-width="2" stroke-linecap="round"/>
+<text x="424" y="960" class="bl" style="fill:#EDEAF5">network calls</text>
+<circle cx="80" cy="1003" r="16" fill="none" stroke="#9C95B8" stroke-width="2"/>
+<path d="M72.8,995.8 L87.2,1010.2 M87.2,995.8 L72.8,1010.2" stroke="#9C95B8" stroke-width="2" stroke-linecap="round"/>
+<text x="108" y="1012" class="bl" style="fill:#EDEAF5">new processes</text>
+<circle cx="396" cy="1003" r="16" fill="none" stroke="#9C95B8" stroke-width="2"/>
+<path d="M388.8,995.8 L403.2,1010.2 M403.2,995.8 L388.8,1010.2" stroke="#9C95B8" stroke-width="2" stroke-linecap="round"/>
+<text x="424" y="1012" class="bl" style="fill:#EDEAF5">model calls</text>
+<text x="64" y="1072" class="bl">Adds only the plan-sync note.</text>
+</svg>
