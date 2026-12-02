@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1390" viewBox="0 0 720 1390" role="img" aria-labelledby="t d">
+<title id="t">waymark architecture</title>
+<desc id="d">waymark is one hooks module, register.tsx, that Claude Code loads through hooks/hooks.json. It reads the plan files in your project through $.fs, once at session start and then every 3 seconds, and hands what it read to progress.ts, which counts it with no I/O. The result is stored in the current atom only when it changes. The ui.render hook draws the band above the prompt from it, as characters in the terminal and as an SVG bar on the desktop; the arrow and the wheel set isExpanded and planTop through the Button and ui.scroll. The prompt.compose hook adds the plan-sync note to the system prompt while a plan exists, asking Claude to keep the plan current, and the next poll picks up its edits.</desc>
+<style>
+text { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; fill: #EDEAF5; }
+.m { font-family: ui-monospace, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; white-space: pre; }
+.t { font-size: 38px; font-weight: 700; }
+.st { font-size: 29px; fill: #9C95B8; }
+.h { font-size: 27px; fill: #8A84AA; font-weight: 600; }
+.bt { font-size: 32px; font-weight: 700; }
+.bl { font-size: 27px; fill: #9C95B8; }
+.bm { font-size: 27px; fill: #9C95B8; font-family: ui-monospace, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; white-space: pre; }
+.lab { font-size: 27px; fill: #9C95B8; }
+.labk { font-size: 27px; fill: #C8F25A; }
+.no { font-size: 27px; fill: #EDEAF5; }
+</style>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A1630"/><stop offset="1" stop-color="#0E0C17"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12.6" markerHeight="12.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9C95B8"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12.6" markerHeight="12.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C8F25A"/></marker>
+</defs>
+<rect width="720" height="1390" rx="50" fill="url(#g)"/>
+<text x="40" y="78" class="t">How waymark is put together</text>
+<text x="40" y="122" class="st">Every outside call goes through $.</text>
+<rect x="40" y="150" width="640" height="214" rx="25" fill="#0A0912" stroke="#2A2540" stroke-width="1.8"/>
+<text x="69" y="204" class="bt">Plan files in your project</text>
+<text x="69" y="251" class="bm" xml:space="preserve">.scratch/&lt;feature&gt;/issues/NN-*.md</text>
+<text x="69" y="291" class="bl">PLAN.md, ROADMAP.md, TODO.md,</text>
+<text x="69" y="331" class="bl">docs/PLAN.md, or the planFile option</text>
+<path d="M360,368 L360,444" fill="none" stroke="#9C95B8" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="384" y="398" class="lab">reads through $.fs,</text>
+<text x="384" y="432" class="lab">never writes</text>
+<rect x="40" y="448" width="640" height="336" rx="25" fill="#0A0912" stroke="#C8F25A" stroke-width="2"/>
+<text x="64" y="500" class="bt m" xml:space="preserve">register.tsx</text>
+<text x="316" y="500" class="bl">loaded by hooks.json</text>
+<text x="64" y="552" class="bl">hooks: session.start, prompt.compose,</text>
+<text x="64" y="592" class="bl">ui.render and ui.scroll on AbovePrompt</text>
+<text x="64" y="632" class="bl">look(), place(): paths stay inside</text>
+<text x="64" y="672" class="bl">refresh(): at start, then every 3 s;</text>
+<text x="64" y="712" class="bl">writes current only on a change</text>
+<text x="64" y="752" class="bl">atoms: current, isExpanded, planTop</text>
+<path d="M360,788 L360,856" fill="none" stroke="#9C95B8" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="384" y="816" class="lab">Snapshot in,</text>
+<text x="384" y="850" class="lab">Progress out</text>
+<rect x="120" y="860" width="480" height="170" rx="25" fill="#0A0912" stroke="#2A2540" stroke-width="1.8"/>
+<text x="149" y="914" class="bt m">progress.ts</text>
+<text x="149" y="961" class="bl">pure: it counts and formats,</text>
+<text x="149" y="1001" class="bl">with no $ and no I/O</text>
+<path d="M80,786 L80,1086" fill="none" stroke="#C8F25A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#ak)"/>
+<text x="96" y="1072" class="labk">ui.render</text>
+<path d="M640,786 L640,1086" fill="none" stroke="#C8F25A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#ak)"/>
+<text x="624" y="1072" class="labk" text-anchor="end">prompt.compose</text>
+<rect x="40" y="1090" width="310" height="172" rx="25" fill="#0A0912" stroke="#C8F25A" stroke-width="2"/>
+<text x="69" y="1144" class="bt">The band</text>
+<text x="69" y="1191" class="bl">above the prompt;</text>
+<text x="69" y="1231" class="bl">▲/▼ opens the plan</text>
+<rect x="370" y="1090" width="310" height="172" rx="25" fill="#0A0912" stroke="#C8F25A" stroke-width="2"/>
+<text x="399" y="1144" class="bt">System prompt</text>
+<text x="399" y="1191" class="bl">plan-sync note,</text>
+<text x="399" y="1231" class="bl">while a plan exists</text>
+<text x="40" y="1314" class="lab">When Claude edits the plan,</text>
+<text x="40" y="1352" class="lab">the next poll picks it up.</text>
+</svg>

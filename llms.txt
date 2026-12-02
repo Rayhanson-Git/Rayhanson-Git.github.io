@@ -10,6 +10,7 @@ Each project below has a case study on this site: what it does, how it works, an
 - [Stanza](https://rayhanson.tech/projects/stanza/): a free, open-source macOS menu-bar app that shows the song playing in Spotify or Apple Music word by word, on the desktop and above the lock screen, in 23 styles. Source: https://github.com/Rayhanson-Git/stanza
 - [JimBro](https://rayhanson.tech/projects/jimbro/): a local-first gym companion with workout planning, editable routines, set logging, progress, and backups.
 - [LeaveBy](https://rayhanson.tech/projects/leaveby/): a workout transition planner that works out when to stop, get ready, and leave for class or work.
+- [waymark](https://rayhanson.tech/projects/waymark/): a Claude Code mod that shows a project’s progress in one line above the prompt, counted from local `.scratch` tickets or a checklist such as PLAN.md, and asks Claude to keep that plan current. It reads the project and never writes files or makes network calls. Source: https://github.com/Rayhanson-Git/waymark
 - [Tesseract MCP contribution](https://rayhanson.tech/projects/tesseract/): atomic create-only writes and per-agent identity for an open-source memory server for AI agents.
 - [GymLog](https://rayhanson.tech/projects/gymlog/): a design case study for a workout tracker built around logging after each set.
 
@@ -29,6 +30,6 @@ Each project below has a case study on this site: what it does, how it works, an
 ## Contact
 
 - [Email](mailto:Harvey@Rayhanson.tech): Harvey@Rayhanson.tech
-- [GitHub](https://github.com/Rayhanson-Git): source for Enigma MCP, Stanza, and the creative-code pieces
+- [GitHub](https://github.com/Rayhanson-Git): source for Enigma MCP, Stanza, waymark, and the creative-code pieces
 - [LinkedIn](https://www.linkedin.com/in/rayhason/)
 - [X](https://x.com/AlexRayhanson)

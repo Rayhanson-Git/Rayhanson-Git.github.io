@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1330" viewBox="0 0 720 1330" role="img" aria-labelledby="t d">
+<title id="t">Where waymark’s numbers come from</title>
+<desc id="d">waymark picks exactly one source, in this order. One: if the planFile option is set, it counts only that file, with no search. Two: otherwise, if any feature folder under .scratch has numbered tickets in its issues folder, tickets win: the feature with open tickets that changed most recently, or, when every feature is finished, the most recently changed one, shown as all done. A ticket is done when its Status line says resolved, closed or wontfix, and next is the lowest-numbered open ticket. Three: otherwise the first of PLAN.md, ROADMAP.md, TODO.md and docs/PLAN.md that exists wins, even with no checkbox in it; next is its first open item. When nothing is found, no band is drawn.</desc>
+<style>
+text { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; fill: #EDEAF5; }
+.m { font-family: ui-monospace, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; white-space: pre; }
+.t { font-size: 38px; font-weight: 700; }
+.st { font-size: 29px; fill: #9C95B8; }
+.h { font-size: 27px; fill: #8A84AA; font-weight: 600; }
+.bt { font-size: 32px; font-weight: 700; }
+.bl { font-size: 27px; fill: #9C95B8; }
+.bm { font-size: 27px; fill: #9C95B8; font-family: ui-monospace, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; white-space: pre; }
+.lab { font-size: 27px; fill: #9C95B8; }
+.labk { font-size: 27px; fill: #C8F25A; }
+.no { font-size: 27px; fill: #EDEAF5; }
+</style>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A1630"/><stop offset="1" stop-color="#0E0C17"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12.6" markerHeight="12.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9C95B8"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12.6" markerHeight="12.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C8F25A"/></marker>
+</defs>
+<rect width="720" height="1330" rx="50" fill="url(#g)"/>
+<text x="40" y="78" class="t">Three questions, in order</text>
+<text x="40" y="122" class="st">Asked in order; the first yes wins.</text>
+<rect x="40" y="150" width="640" height="114" rx="25" fill="#0A0912" stroke="#2A2540" stroke-width="1.8"/>
+<circle cx="76" cy="186" r="20" fill="#C8F25A"/>
+<text x="76" y="195" text-anchor="middle" font-size="24" font-weight="700" style="fill:#12101C">1</text>
+<text x="112" y="196" class="bt">planFile set?</text>
+<text x="112" y="238" class="bl">one path inside the project</text>
+<rect x="120" y="306" width="560" height="114" rx="25" fill="#0A0912" stroke="#C8F25A" stroke-width="2"/>
+<text x="149" y="360" class="bt">That file only</text>
+<text x="149" y="405" class="bl">no search</text>
+<path d="M400,266 L400,304" fill="none" stroke="#C8F25A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#ak)"/>
+<text x="416" y="294" class="labk">yes</text>
+<path d="M72,266 L72,458" fill="none" stroke="#9C95B8" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="84" y="346" class="lab">no</text>
+<rect x="40" y="460" width="640" height="114" rx="25" fill="#0A0912" stroke="#2A2540" stroke-width="1.8"/>
+<circle cx="76" cy="496" r="20" fill="#C8F25A"/>
+<text x="76" y="505" text-anchor="middle" font-size="24" font-weight="700" style="fill:#12101C">2</text>
+<text x="112" y="506" class="bt">Tickets under .scratch?</text>
+<text x="112" y="548" class="bm" xml:space="preserve">.scratch/&lt;f&gt;/issues/NN-*.md</text>
+<rect x="120" y="616" width="560" height="152" rx="25" fill="#0A0912" stroke="#C8F25A" stroke-width="2"/>
+<text x="149" y="670" class="bt">Tickets win</text>
+<text x="149" y="715" class="bl">the open feature changed last;</text>
+<text x="149" y="753" class="bl">else the latest, as all done</text>
+<path d="M400,576 L400,614" fill="none" stroke="#C8F25A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#ak)"/>
+<text x="416" y="604" class="labk">yes</text>
+<path d="M72,576 L72,806" fill="none" stroke="#9C95B8" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="84" y="656" class="lab">no</text>
+<rect x="40" y="808" width="640" height="152" rx="25" fill="#0A0912" stroke="#2A2540" stroke-width="1.8"/>
+<circle cx="76" cy="844" r="20" fill="#C8F25A"/>
+<text x="76" y="853" text-anchor="middle" font-size="24" font-weight="700" style="fill:#12101C">3</text>
+<text x="112" y="854" class="bt">A checklist file?</text>
+<text x="112" y="896" class="bm" xml:space="preserve">PLAN.md  ROADMAP.md</text>
+<text x="112" y="934" class="bm" xml:space="preserve">TODO.md  docs/PLAN.md</text>
+<rect x="120" y="1002" width="560" height="152" rx="25" fill="#0A0912" stroke="#C8F25A" stroke-width="2"/>
+<text x="149" y="1056" class="bt">The first that exists</text>
+<text x="149" y="1101" class="bl">even with no checkbox,</text>
+<text x="149" y="1139" class="bl">then no band</text>
+<path d="M400,962 L400,1000" fill="none" stroke="#C8F25A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#ak)"/>
+<text x="416" y="990" class="labk">yes</text>
+<text x="40" y="1214" class="bl" style="fill:#EDEAF5">Nothing found: no band.</text>
+<text x="40" y="1254" class="bl">Done: Status resolved, closed or wontfix,</text>
+<text x="40" y="1292" class="bl">or - [x]. Next: the first one still open.</text>
+</svg>
