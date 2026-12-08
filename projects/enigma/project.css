@@ -9,3 +9,6 @@
 
 /* The Lite command sits in the tile, not in a step list, so its long line scrolls inside its own box on a phone */
 #install .case-copy > * { min-width: 0; }
+
+/* The same focus ring as the buttons, following the badges' rounded corners */
+.listings a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 10px; }
