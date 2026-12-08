@@ -1,0 +1,14 @@
+/* Enigma's own pieces. The shell comes from the shared case-study styles. */
+
+/* The two listing badges from the README draw their own frame, so they only need to shrink on a phone */
+.listings a { min-width: 0; max-width: 100%; }
+.listings img { display: block; width: 25rem; max-width: 100%; height: auto; }
+
+/* The list of 2.0 parts sits inside a tile already, so it lines up with the text around it */
+#modes .facts { padding-inline: 0; }
+
+/* The Lite command sits in the tile, not in a step list, so its long line scrolls inside its own box on a phone */
+#install .case-copy > * { min-width: 0; }
+
+/* The same focus ring as the buttons, following the badges' rounded corners */
+.listings a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 10px; }
