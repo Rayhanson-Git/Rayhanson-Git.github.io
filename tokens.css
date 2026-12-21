@@ -29,6 +29,9 @@
   --e2: var(--ring), 0 1px 2px oklch(var(--sh) / 0.16), 0 2px 4px oklch(var(--sh) / 0.14), 0 4px 8px -2px oklch(var(--sh) / 0.12), 0 8px 16px -4px oklch(var(--sh) / 0.11), 0 16px 32px -8px oklch(var(--sh) / 0.1);
   --e3: var(--ring), 0 2px 4px oklch(var(--sh) / 0.3), 0 4px 8px -2px oklch(var(--sh) / 0.3), 0 8px 16px -4px oklch(var(--sh) / 0.12), 0 16px 32px -8px oklch(var(--sh) / 0.11), 0 32px 64px -16px oklch(var(--sh) / 0.1);
   --e4: var(--ring), 0 4px 8px -2px oklch(var(--sh) / 0.3), 0 8px 16px -4px oklch(var(--sh) / 0.3), 0 16px 32px -8px oklch(var(--sh) / 0.12), 0 32px 64px -16px oklch(var(--sh) / 0.11), 0 48px 96px -24px oklch(var(--sh) / 0.1);
+  /* Pictures sitting on a dark card need deeper shadows than cards on the page to read at all; same doubling layers. */
+  --e-media: 0 0 0 1px oklch(100% 0 0 / 0.06), 0 1px 2px oklch(var(--sh) / 0.5), 0 3px 6px -1px oklch(var(--sh) / 0.45), 0 8px 16px -4px oklch(var(--sh) / 0.4), 0 18px 32px -10px oklch(var(--sh) / 0.35);
+  --e-media-lift: 0 0 0 1px oklch(100% 0 0 / 0.1), 0 2px 4px oklch(var(--sh) / 0.5), 0 6px 12px -2px oklch(var(--sh) / 0.45), 0 16px 28px -6px oklch(var(--sh) / 0.45), 0 32px 56px -14px oklch(var(--sh) / 0.4);
   --rim: inset 0 1px 0 oklch(90% 0.031 77 / 0.08);
   --tracking-display: -0.015em; --display-weight: 600; --nav-height: 72px;
   --goo-rim: 0.26;

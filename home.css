@@ -219,17 +219,17 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .shot img, .tile__art img, .phones img { transition: transform var(--dur-long) var(--ease-out), translate var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
 /* The media on a card is a layer of its own. On hover it lifts off the surface with a deeper layered shadow and drifts
    against the pointer (--px/--py, -0.5 to 0.5, from home.js), so the card reads in depth. */
-.card:is(:hover, :focus-within) .shot img { translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -14px - 3px); box-shadow: var(--e4); }
-.card:is(:hover, :focus-within) .shot--mark img { box-shadow: none; filter: drop-shadow(0 6px 8px oklch(var(--sh) / 0.35)) drop-shadow(0 16px 24px oklch(var(--sh) / 0.3)); }
+.card:is(:hover, :focus-within) .shot img { translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -14px - 3px); box-shadow: var(--e-media-lift); }
+.card:is(:hover, :focus-within) .shot--mark img { box-shadow: none; filter: drop-shadow(0 6px 8px oklch(var(--sh) / 0.5)) drop-shadow(0 22px 32px oklch(var(--sh) / 0.45)); }
 .card:is(:hover, :focus-within) .phones img { translate: calc(var(--px, 0) * -8px) calc(var(--py, 0) * -8px); }
 .card:is(:hover, :focus-within) .phones img:nth-child(2) { translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -16px); } /* the middle phone sits nearest */
-.tile__art { margin: var(--space-xs); border-radius: calc(var(--radius-card) - var(--space-xs)); box-shadow: var(--e1); transition: translate var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
-.card:is(:hover, :focus-within) .tile__art { translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -10px - 4px); box-shadow: var(--e3); }
+.tile__art { margin: var(--space-md); /* room inside the card so its shadow is not clipped by the card edge */ border-radius: calc(var(--radius-card) - var(--space-xs)); box-shadow: var(--e-media); transition: translate var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+.card:is(:hover, :focus-within) .tile__art { translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -10px - 4px); box-shadow: var(--e-media-lift); }
 .lift__media .tile__art { margin: 0; }
-.aside__mark { box-sizing: border-box; padding: 0.55rem; border: 1px solid color-mix(in oklab, var(--color-muted) 30%, transparent); border-radius: 0.85rem; background: linear-gradient(150deg, var(--color-paper-3), var(--color-paper-2) 70%); box-shadow: var(--e1); transition: transform var(--dur-spring) var(--ease-spring), translate var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
-.card:is(:hover, :focus-within) .aside__mark { transform: translateY(-4px) rotate(-5deg) scale(1.06); translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -10px); box-shadow: var(--e3); } /* the icon is a small card of its own */
+.aside__mark { border-radius: 23.4%; /* the icons' own corner: rx 60 on 256 */ box-shadow: var(--e-media); /* the icon itself, with only the faint ring --e-media carries */ transition: transform var(--dur-spring) var(--ease-spring), translate var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+.card:is(:hover, :focus-within) .aside__mark { transform: translateY(-4px) rotate(-5deg) scale(1.06); translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -10px); box-shadow: var(--e-media-lift); } /* the icon is a small card of its own */
 @media (prefers-reduced-motion: reduce) { .card .shot img, .card .phones img, .card .tile__art, .card .aside__mark { translate: none !important; } .card:is(:hover, :focus-within) .aside__mark { transform: none; } }
-.shot img { transform: rotate(-2.5deg); border-radius: var(--space-xs); box-shadow: var(--e2); }
+.shot img { transform: rotate(-2.5deg); border-radius: var(--space-xs); box-shadow: var(--e-media); }
 .card:hover .shot img, .card:focus-within .shot img { transform: scale(1.08) translate(-1%, -2%); }
 .tile__art img { transform: scale(1.02); }
 .card:hover .tile__art img, .card:focus-within .tile__art img { transform: scale(1.12) rotate(-1.5deg) translate(-1.5%, -1.5%); }
@@ -335,7 +335,7 @@ html:not(.webgl) .panel__text { max-width: none; }
 .pair__item .shot { padding: var(--space-xs); }
 .shot--tall { border-radius: calc(var(--radius-card) - var(--space-xs)); }
 /* A project whose picture is its mark, not a screen: the mark sits upright and smaller. */
-.shot--mark img { width: 58%; transform: none; box-shadow: none; }
+.shot--mark img { width: 58%; transform: none; box-shadow: none; filter: drop-shadow(0 2px 3px oklch(var(--sh) / 0.5)) drop-shadow(0 10px 18px oklch(var(--sh) / 0.4)); transition: transform var(--dur-long) var(--ease-out), filter var(--dur-long) var(--ease-out); }
 .card:hover .shot--mark img, .card:focus-within .shot--mark img { transform: scale(1.1) rotate(-4deg); }
 .feature__text h2 { font-size: var(--text-title); line-height: 1.2; }
 .feature__text .figures dd { font-size: var(--text-section); }
@@ -346,9 +346,8 @@ html:not(.webgl) .panel__text { max-width: none; }
 .pair__item > :first-child { grid-row: 1 / span 6; }
 .pair__item > .card-actions { grid-column: 1 / -1; margin-top: var(--space-xs); } /* the buttons run along the card's foot, not squeezed into the text column */
 .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); align-self: center; }
-.phones img { border-radius: calc(var(--radius-card) - var(--space-xs)); box-shadow: var(--e2); }
-.card:is(:hover, :focus-within) .phones img { box-shadow: var(--e3); }
-.card:is(:hover, :focus-within) .phones img:nth-child(2) { box-shadow: var(--e4); }
+.phones img { border-radius: calc(var(--radius-card) - var(--space-xs)); box-shadow: var(--e-media); }
+.card:is(:hover, :focus-within) .phones img { box-shadow: var(--e-media-lift); }
 /* Screens and logos float on the card itself, each with its own shadow, instead of sitting on the slot's stand-in panel. */
 .shot[data-slot] { overflow: visible; background: none; }
 
