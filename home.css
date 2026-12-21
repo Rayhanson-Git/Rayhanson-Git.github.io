@@ -9,7 +9,7 @@
 /* Hallmark · waive 29 · a teal bloom and a crimson one, and a clear blurred bar at the foot · the owner asked for a hint of crimson and an almost transparent floating bar */
 /* Hallmark · dropped showcase-track, script.js, navigation.js · the auto-rotating carousel and side rail they drove give way to the web and a floating bar; every project keeps its entry and links */
 /* Hallmark · dropped plan-form.png, jimbro-brand.svg · LeaveBy shows its result screen once, large; the JimBro capture already carries the wordmark and Jim */
-@import url("./tokens.css?v=20261220h");
+@import url("./tokens.css?v=20261221a");
 @import url("./base.css?v=20261116a");
 
 /* The bottom padding keeps a link reached with the keyboard clear of the floating bar. */
@@ -155,13 +155,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .motion:hover .motion__label, .motion:focus-visible .motion__label { opacity: 1; clip-path: inset(0 round var(--radius-pill)); }
 
 /* Buttons are flat: cream for the main action, a thin outline for the other. No shine and no colour. */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-lg); border: 1px solid var(--color-ink); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); font: 500 var(--text-sm)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), translate var(--dur-long) var(--ease-hop); }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-lg); border: 1px solid var(--color-ink); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); font: 500 var(--text-sm)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; box-shadow: var(--e-btn); transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), translate var(--dur-long) var(--ease-hop), box-shadow var(--dur-long) var(--ease-out); }
 .btn:hover { border-color: var(--color-ink-2); background: var(--color-ink-2); }
 /* Pointed at with a mouse, a button hops and settles a little higher. While it is up, a strip under it covers the
    place it left, so the pointer stays on it and it cannot flicker. */
 .btn::after { content: ""; position: absolute; inset: 0; }
 @media (hover: hover) {
-  .btn:hover { translate: 0 -3px; }
+  .btn:hover { translate: 0 -3px; box-shadow: var(--e-btn-lift); }
   .btn:hover::after { inset: 0 0 calc(-1 * var(--space-xs)); }
 }
 .btn .icon { transform-origin: 50% 85%; }
@@ -169,7 +169,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; translate: none; }
 /* A GitHub link looks like a GitHub button: its dark grey, its 6px corners, its mark. */
-.btn.btn--github { min-height: 32px; gap: 8px; padding: 0 12px; border-color: var(--color-gh-line); border-radius: 6px; background: var(--color-gh); color: var(--color-gh-ink); font: 500 14px/20px var(--font-gh); box-shadow: var(--e0); }
+.btn.btn--github { min-height: 32px; gap: 8px; padding: 0 12px; border-color: var(--color-gh-line); border-radius: 6px; background: var(--color-gh); color: var(--color-gh-ink); font: 500 14px/20px var(--font-gh); box-shadow: var(--e-btn); }
 .btn.btn--github:hover { border-color: var(--color-gh-line); background: var(--color-gh-hover); }
 .btn--github .icon { width: 16px; height: 16px; }
 @media (pointer: coarse) { .btn.btn--github { min-height: 44px; } } /* GitHub's 32px is a mouse size; a finger needs 44 */
@@ -181,7 +181,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .lift__text .actions:has(.btn--sm) { display: grid; grid-template-columns: repeat(2, max-content); } /* too narrow for three: the main button above, the two small ones side by side */
 .lift__text .actions:has(.btn--sm) > .btn:not(.btn--sm) { grid-column: 1 / -1; justify-self: start; }
 /* A game's Play button takes the game's own colour, with the icon in a dark well like the game's "New game" key. */
-.btn--play { gap: var(--space-sm); padding: 0 var(--space-lg) 0 var(--space-2xs); border-color: var(--color-game); background: var(--color-game); color: var(--color-accent-ink); font-weight: 600; box-shadow: var(--e0); }
+.btn--play { gap: var(--space-sm); padding: 0 var(--space-lg) 0 var(--space-2xs); border-color: var(--color-game); background: var(--color-game); color: var(--color-accent-ink); font-weight: 600; box-shadow: var(--e-btn); }
 .btn--play:hover { border-color: var(--color-game-2); background: var(--color-game-2); }
 .btn--play .icon { box-sizing: content-box; width: 0.875rem; height: 0.875rem; padding: 0.625rem; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-night) 20%, transparent); fill: currentColor; }
 .btn--play { justify-self: start; width: fit-content; }
