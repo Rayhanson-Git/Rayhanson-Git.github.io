@@ -23,6 +23,7 @@
   /* Elevation: a hairline ring plus faint layers whose offset and blur double, lit from straight above, in the night hue.
      e0 controls and labels, e1 resting cards, e2 things lifted off a card, e3 floating bars, e4 dialogs. Never animate these. */
   --sh: 11% 0.012 249;
+  --lt: 73.2% 0.055 204; /* light: the pointer glow on a card, in the ice hue */
   --ring: 0 0 0 0.5px oklch(var(--sh) / 0.55);
   --e0: var(--ring), 0 1px 2px oklch(var(--sh) / 0.2);
   --e1: var(--ring), 0 1px 2px oklch(var(--sh) / 0.16), 0 2px 4px oklch(var(--sh) / 0.13), 0 4px 8px oklch(var(--sh) / 0.1);

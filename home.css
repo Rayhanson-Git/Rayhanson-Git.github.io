@@ -9,7 +9,7 @@
 /* Hallmark · waive 29 · a teal bloom and a crimson one, and a clear blurred bar at the foot · the owner asked for a hint of crimson and an almost transparent floating bar */
 /* Hallmark · dropped showcase-track, script.js, navigation.js · the auto-rotating carousel and side rail they drove give way to the web and a floating bar; every project keeps its entry and links */
 /* Hallmark · dropped plan-form.png, jimbro-brand.svg · LeaveBy shows its result screen once, large; the JimBro capture already carries the wordmark and Jim */
-@import url("./tokens.css?v=20261221a");
+@import url("./tokens.css?v=20261221b");
 @import url("./base.css?v=20261116a");
 
 /* The bottom padding keeps a link reached with the keyboard clear of the floating bar. */
@@ -210,9 +210,22 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 
 /* Cards tilt toward the pointer and light up under it */
 .card { position: relative; overflow: hidden; border-radius: var(--radius-card); transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
-.card::before { content: ""; position: absolute; inset: 0; z-index: var(--z-base); pointer-events: none; opacity: 0; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--color-ice) 26%, transparent), transparent 70%); transition: opacity var(--dur-short) var(--ease-out); }
-.card.is-lit { border-color: color-mix(in oklab, var(--color-ice) 70%, transparent); }
-.card.is-lit::before { opacity: 1; }
+/* Pointer light, layered by role like the shadows: a soft wash in two radii (core and halo, x3, eased stops) and a rim
+   that catches the edge near the pointer only. The wash peak (~7.6%) keeps small ice text at 4.5:1 at the card's lightest corner. */
+.card::before { content: ""; position: absolute; inset: 0; z-index: var(--z-base); pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(110px circle at var(--mx, 50%) var(--my, 0%), oklch(var(--lt) / 0.045), oklch(var(--lt) / 0.036) 25%, oklch(var(--lt) / 0.019) 50%, oklch(var(--lt) / 0.006) 75%, oklch(var(--lt) / 0.0016) 88%, oklch(var(--lt) / 0)),
+    radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), oklch(var(--lt) / 0.033), oklch(var(--lt) / 0.026) 25%, oklch(var(--lt) / 0.014) 50%, oklch(var(--lt) / 0.004) 75%, oklch(var(--lt) / 0.0012) 88%, oklch(var(--lt) / 0));
+  transition: opacity var(--dur-long) var(--ease-out); }
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  .card::after { content: ""; position: absolute; inset: 0; z-index: var(--z-base); pointer-events: none; opacity: 0; padding: var(--rule-hair); border-radius: calc(var(--radius-card) - var(--rule-hair));
+    background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 0%), oklch(var(--lt) / 0.75), oklch(var(--lt) / 0.25) 40%, oklch(var(--lt) / 0));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+    transition: opacity var(--dur-long) var(--ease-out); }
+  .contrib__card::after { content: none; } /* border: 0, no rim to light */
+}
+.card.is-lit::before, .card.is-lit::after { opacity: 1; transition-duration: var(--dur-short); } /* the light comes on quickly and dies away slower */
 .shot, .phones, .tile__art, .aside__mark { position: relative; z-index: calc(var(--z-base) + 1); } /* pictures sit above the pointer glow, so it lights the card, not their shadows */
 .plate { padding: var(--space-lg); border-radius: var(--radius-card); }
 
