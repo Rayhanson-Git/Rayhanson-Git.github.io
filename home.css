@@ -272,6 +272,7 @@ html:not(.webgl) .panel__text { max-width: none; }
 .feature__text .figures dd { font-size: var(--text-section); }
 .shot:focus-visible, .phones:focus-visible, .tile__art:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .pair { display: grid; gap: var(--gap-columns); margin-top: var(--gap-columns); }
+.pair--lead { margin: 0 0 var(--gap-columns); } /* Handoff leads the section, so the gap goes below it */
 .pair__item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-content: start; gap: var(--space-xs) var(--space-lg); padding: var(--space-lg); font-size: var(--text-sm); }
 .pair__item > :first-child { grid-row: 1 / span 6; }
 .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); align-self: center; }
