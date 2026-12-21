@@ -42,7 +42,7 @@
 
   // An upright phone has no open half of the screen for the web. It starts small above the headline; as you scroll on
   // it grows and moves to the middle, where it stays behind the page.
-  const NARROW_OVERVIEW = { zoom: 0.38, ax: 0.42, ay: 0.25 }, NARROW_DEEP = { zoom: 0.5, ax: 0.5, ay: 0.5 };
+  const NARROW_OVERVIEW = { zoom: 0.38, ax: 0.42, ay: 0.21 }, NARROW_DEEP = { zoom: 0.5, ax: 0.5, ay: 0.5 };
   function narrowCam(cam, overview) {
     const m = (key) => NARROW_DEEP[key] + (NARROW_OVERVIEW[key] - NARROW_DEEP[key]) * overview;
     return { fx: cam.fx, fy: cam.fy, zoom: cam.zoom * m('zoom'), ax: m('ax'), ay: m('ay') };

@@ -532,6 +532,8 @@ html:not(.webgl) .panel__text { max-width: none; }
 
 /* On an upright screen the web fades once you scroll, so the tiles take the full width. Matches the rule in scene.js. */
 @media (max-aspect-ratio: 9 / 10) {
+  /* The web's first view centres the hub a fifth of the way down (NARROW_OVERVIEW in scene.js): the name starts below it. */
+  .hero { align-items: start; padding-top: calc(25dvh + var(--space-md)); }
   .panel__text, .panel__text--wide, .products > .container > *, .sound__text { max-width: none; }
 }
 
