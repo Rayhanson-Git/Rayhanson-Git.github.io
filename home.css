@@ -177,6 +177,9 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .card-actions .btn, .contrib .btn, .btn--sm { max-width: 100%; white-space: nowrap; }
 @media (pointer: fine) { .card-actions .btn:not(.btn--play), .contrib .btn, .btn--sm { min-height: 32px; padding-inline: 10px; font-size: 0.75rem; gap: 6px; } } /* GitHub's small-button scale */
 .actions.card-actions, .actions:has(.btn--sm) { gap: var(--space-xs); }
+@media (pointer: fine) { .card-actions .btn--github, .contrib .btn--github, .btn--sm.btn--github { font-size: 0.75rem; } } /* GitHub's own small size, not its 14px default */
+.lift__text .actions:has(.btn--sm) { display: grid; grid-template-columns: repeat(2, max-content); } /* too narrow for three: the main button above, the two small ones side by side */
+.lift__text .actions:has(.btn--sm) > .btn:not(.btn--sm) { grid-column: 1 / -1; justify-self: start; }
 /* A game's Play button takes the game's own colour, with the icon in a dark well like the game's "New game" key. */
 .btn--play { gap: var(--space-sm); padding: 0 var(--space-lg) 0 var(--space-2xs); border-color: var(--color-game); background: var(--color-game); color: var(--color-accent-ink); font-weight: 600; box-shadow: var(--e0); }
 .btn--play:hover { border-color: var(--color-game-2); background: var(--color-game-2); }
