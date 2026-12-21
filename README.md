@@ -44,7 +44,7 @@ Harvey Rayhanson’s portfolio: AI systems, product design, creative code and so
 | **waymark** | A Claude Code mod that shows a project’s progress in one line above the prompt, counted from local tickets or a checklist, and asks Claude to keep the plan current. | [Case study](https://rayhanson.tech/projects/waymark/) · [Repository](https://github.com/Rayhanson-Git/waymark) |
 | **Morpheus** | A Hermes Agent plugin that re-reads recent conversations once a day and proposes the few facts worth keeping, each with the sentence it came from, and saves only the ones you approve. | [Case study](https://rayhanson.tech/projects/morpheus/) · [Repository](https://github.com/Rayhanson-Git/hermes-morpheus) |
 | **Tesseract MCP** (side contribution) | One merged pull request to Taimoor’s memory server for AI agents: atomic create-only writes and per-agent identity. | [Summary](https://rayhanson.tech/projects/tesseract/) · [Pull request](https://github.com/DeepExtrema/tesseract/pull/21) |
-| **WallpaperMachine** (side contribution) | Three merged pull requests to an open-source macOS wallpaper app: the Steam Workshop download queue pauses when Steam limits sign-ins, and a test target builds on Xcode 26. | [Pull requests](https://github.com/MMFoundation/WallpaperMachine/pulls?q=is%3Apr+author%3ARayhanson-Git) |
+| **WallpaperMachine** (side contribution) | Three merged pull requests to an open-source macOS wallpaper app: the Steam Workshop download queue pauses when Steam limits sign-ins, and a test target builds on Xcode 26. | [Summary](https://rayhanson.tech/projects/wallpapermachine/) |
 
 ## The experience
 
@@ -92,6 +92,7 @@ Open [localhost:8080](http://localhost:8080). You can also open `index.html` dir
 | `projects/waymark/` | waymark case study, with how it works and install steps |
 | `projects/morpheus/` | Morpheus case study, with how a fact is found and install steps |
 | `projects/tesseract/` | A short page on one contribution to another author’s project |
+| `projects/wallpapermachine/` | A short page on a bug report and three fixes for another project |
 | `projects/jimbro/` | Unified gym companion case study, inspiration, project origins and working-app previews |
 | `projects/gymlog/` | Case study and working prototype |
 | `projects/studio-apartment-evening/` | Audio story, process, recordings, and session screenshot |

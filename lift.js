@@ -39,7 +39,7 @@
     if (origin) return;
     // A tile may name a fuller, hidden copy of itself to show instead (the Enigma facts card does).
     const source = (tile.dataset.lift && document.querySelector(tile.dataset.lift)) || tile;
-    const picture = source.querySelector(':scope > a'), words = source.querySelector(':scope > div') || source;
+    const picture = source.querySelector(':scope > a'), words = source.querySelector(':scope > div:not(.more)') || source; // a tile without a text wrapper keeps its words loose, beside its hidden .more
     origin = tile;
     opener = trigger || null; // only the keyboard's "Quick look" gets focus back; a mouse click leaves no button showing
     media.replaceChildren(picture.cloneNode(true));
