@@ -61,7 +61,7 @@ Harvey Rayhanson’s portfolio: AI systems, product design, creative code and so
 - `case.css` adds what only the case-study pages need. A project can add its own `project.css` after it.
 - `scene.js` draws the web and moves the camera. `grip.js` makes the web's tendril take hold of the button or tile under the pointer, drawn with the same renderer on a small canvas above the page. `lift.js` brings a project tile forward when it is clicked, with a little more about the project. `home.js` handles entrances, the current link in the bar, hover lighting, copy buttons and GymLog’s screen dialog.
 - To add a project to the web, add one `<a class="web__node" data-node="..." data-x data-y data-r>` in `index.html` and name it in a section’s `data-focus`. `scene.js` has room for 17 nodes and 19 links (`MAX_NODES`, `MAX_SEGS`), and all of it is in use: raise both before adding one. `tests/pages.test.mjs` fails when the web outgrows them.
-- `tests/scene.test.mjs` covers the camera maths and `tests/grip.test.mjs` the grip's geometry: `tests/pages.test.mjs` checks that Next visits every case page and that each back button finds its card. Run them all with `node --test tests/*.test.mjs`.
+- `tests/scene.test.mjs` covers the camera maths and `tests/grip.test.mjs` the grip's geometry. `tests/pages.test.mjs` checks that Next visits every case page and that each back button finds its card. Run them all with `node --test tests/*.test.mjs`.
 
 ## Rayhanson identity
 

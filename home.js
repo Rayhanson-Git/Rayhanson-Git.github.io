@@ -237,12 +237,12 @@
   });
 
   // A page of films fetches each poster as it comes near, not every poster with the page.
-  const posters = 'IntersectionObserver' in window && new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+  const posters = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
     if (!isIntersecting) return;
     target.poster = target.dataset.poster;
     posters.unobserve(target);
   }), { rootMargin: '600px 0px' });
-  document.querySelectorAll('video[data-poster]').forEach((video) => (posters ? posters.observe(video) : (video.poster = video.dataset.poster)));
+  document.querySelectorAll('video[data-poster]').forEach((video) => posters.observe(video));
 
   // A looping film plays by itself while it is on screen, like a moving picture, and stops when it scrolls away.
   // With reduced motion it keeps its ordinary controls; if the browser refuses to start it, the controls come back.

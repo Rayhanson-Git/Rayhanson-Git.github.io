@@ -66,6 +66,7 @@ dialog::backdrop { background: color-mix(in oklab, var(--color-night) 82%, trans
 .prototype-cta { padding: var(--space-xl); }
 .prototype-cta > p:not([class]) { color: var(--color-ink-2); }
 .creative-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm) var(--space-lg); align-items: center; }
+.creative-next .btn--next { margin-inline-start: auto; } /* Next always closes the row on the right, also when the row wraps */
 
 @media (max-width: 60rem) {
   .case-section { grid-template-columns: minmax(0, 1fr); }

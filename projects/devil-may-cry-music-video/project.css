@@ -5,4 +5,4 @@
 .case-film__start { position: relative; display: block; border-radius: var(--radius-card); }
 .case-film__start img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
 .case-film__start:hover .film-play { border-color: var(--color-ink); background: var(--color-night); }
-.case-film__start .film-play { min-height: 44px; }
+@media (pointer: coarse) { .case-film__start .film-play { min-height: 44px; } }
