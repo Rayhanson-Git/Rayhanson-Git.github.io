@@ -9,7 +9,7 @@
 /* Hallmark · waive 29 · a teal bloom and a crimson one, and a clear blurred bar at the foot · the owner asked for a hint of crimson and an almost transparent floating bar */
 /* Hallmark · dropped showcase-track, script.js, navigation.js · the auto-rotating carousel and side rail they drove give way to the web and a floating bar; every project keeps its entry and links */
 /* Hallmark · dropped plan-form.png, jimbro-brand.svg · LeaveBy shows its result screen once, large; the JimBro capture already carries the wordmark and Jim */
-@import url("./tokens.css?v=20261221b");
+@import url("./tokens.css?v=20261221c");
 @import url("./base.css?v=20261116a");
 
 /* The bottom padding keeps a link reached with the keyboard clear of the floating bar. */
@@ -30,7 +30,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .card, .plate, .web__label {
   border: 1px solid color-mix(in oklab, var(--color-muted) 30%, transparent);
   background: linear-gradient(150deg, var(--color-paper-3), var(--color-paper-2) 70%);
-  box-shadow: var(--e1); /* resting: set apart by colour and edge already, and repeated many times */
+  box-shadow: var(--e-card); /* black layers: the tinted --e1 vanished on the navy ground */
 }
 .web__label { box-shadow: var(--e0); }
 
@@ -282,7 +282,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .contribs { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(1.1rem + var(--space-md)) var(--space-sm); max-width: var(--tile); margin: 0 auto; padding: 0 0 var(--space-md); list-style: none; }
 /* A pill holds the name and one line. Hover or focus grows that same surface into a card, wiping it open
    sideways and down from the pill's corner (a clip, so nothing around it moves). Alternate pills open leftward. */
-.contrib { --pill-w: 16rem; --pill-h: 3.5rem; --open: 26rem; position: relative; width: var(--pill-w); height: var(--pill-h); border-radius: calc(var(--pill-h) / 2); outline-offset: 3px; filter: drop-shadow(0 1px 1px oklch(var(--sh) / 0.3)); transition: filter 300ms var(--ease-out); }
+.contrib { --pill-w: 16rem; --pill-h: 3.5rem; --open: 26rem; position: relative; width: var(--pill-w); height: var(--pill-h); border-radius: calc(var(--pill-h) / 2); outline-offset: 3px; filter: drop-shadow(0 2px 3px oklch(0% 0 0 / 0.4)) drop-shadow(0 10px 18px oklch(0% 0 0 / 0.32)); transition: filter 300ms var(--ease-out); }
 .contrib { translate: var(--push-x, 0px) calc(var(--zig, 0px) + var(--push-y, 0px)); transition: filter 300ms var(--ease-out), translate 300ms var(--ease-out) 120ms; } /* neighbours pushed aside by home.js */
 .contribs:has(.contrib:is(:hover, :focus-visible, :has(:focus-visible))) .contrib { transition: filter 300ms var(--ease-out), translate 600ms cubic-bezier(0.22, 1, 0.36, 1) 150ms; } /* they move with the card that opens */
 /* Loose, uneven spacing: each pill drops and shifts by its own small amount. The row gap stays larger than the
@@ -295,7 +295,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .contrib__card { position: absolute; inset: 0 auto auto 0; z-index: 1; display: grid; width: min(var(--open), calc(100vw - 2 * var(--gutter, 1rem))); padding: 0; border: 0; box-shadow: none; overflow: visible; clip-path: inset(0 calc(100% - var(--pill-w)) calc(100% - var(--pill-h)) 0 round calc(var(--pill-h) / 2)); transition: clip-path 300ms cubic-bezier(0.55, 0, 0.75, 0.3) 120ms; }
 .contrib:nth-child(even) .contrib__card { inset: 0 0 auto auto; clip-path: inset(0 0 calc(100% - var(--pill-h)) calc(100% - var(--pill-w)) round calc(var(--pill-h) / 2)); }
 .contrib:nth-child(even) .contrib__head { margin-inline-start: auto; }
-.contrib:is(:hover, :focus-visible, :has(:focus-visible)) { z-index: 3; filter: drop-shadow(0 2px 3px oklch(var(--sh) / 0.35)) drop-shadow(0 12px 24px oklch(var(--sh) / 0.45)); transition-delay: 150ms; } /* the same layered lift as --e3, drawn as filters so the clip can't cut it */
+.contrib:is(:hover, :focus-visible, :has(:focus-visible)) { z-index: 3; filter: drop-shadow(0 4px 6px oklch(0% 0 0 / 0.45)) drop-shadow(0 18px 32px oklch(0% 0 0 / 0.4)); transition-delay: 150ms; } /* the same layered lift as --e3, drawn as filters so the clip can't cut it */
 .contrib:is(:hover, :focus-visible, :has(:focus-visible)) .contrib__card { clip-path: inset(0 0 0 0 round var(--space-md)); transition: clip-path 600ms cubic-bezier(0.22, 1, 0.36, 1) 150ms; } /* 150ms of rest first, so a passing pointer doesn't open it */
 .contrib:focus-visible { outline: 2px solid var(--color-focus); }
 .contribs:has(.contrib:is(:hover, :focus-visible, :has(:focus-visible))) { position: relative; z-index: var(--z-raised, 5); } /* the reveal makes the list its own layer, so the next section's heading would sit over an open card and take its clicks */
