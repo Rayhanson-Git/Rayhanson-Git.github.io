@@ -9,7 +9,7 @@
 /* Hallmark · waive 29 · a teal bloom and a crimson one, and a clear blurred bar at the foot · the owner asked for a hint of crimson and an almost transparent floating bar */
 /* Hallmark · dropped showcase-track, script.js, navigation.js · the auto-rotating carousel and side rail they drove give way to the web and a floating bar; every project keeps its entry and links */
 /* Hallmark · dropped plan-form.png, jimbro-brand.svg · LeaveBy shows its result screen once, large; the JimBro capture already carries the wordmark and Jim */
-@import url("./tokens.css?v=20261116a");
+@import url("./tokens.css?v=20261220e");
 @import url("./base.css?v=20261116a");
 
 /* The bottom padding keeps a link reached with the keyboard clear of the floating bar. */
@@ -30,8 +30,9 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .card, .plate, .web__label {
   border: 1px solid color-mix(in oklab, var(--color-muted) 30%, transparent);
   background: linear-gradient(150deg, var(--color-paper-3), var(--color-paper-2) 70%);
-  box-shadow: 0 var(--space-lg) var(--space-2xl) color-mix(in oklab, var(--color-night) 60%, transparent);
+  box-shadow: var(--e1); /* resting: set apart by colour and edge already, and repeated many times */
 }
+.web__label { box-shadow: var(--e0); }
 
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
 .skip:focus-visible { top: var(--space-md); }
@@ -59,7 +60,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .icon { flex: none; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* The bar floats at the foot of the screen: a thin, clear capsule with white icons. The section you are in shows its name. */
-.dock { position: fixed; left: 50%; bottom: var(--space-md); z-index: var(--z-sticky-nav); display: flex; align-items: center; gap: var(--space-3xs); padding: var(--space-3xs); overflow: hidden; border: 1px solid color-mix(in oklab, var(--color-bone) 22%, transparent); border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-night) 26%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); translate: -50% 0; }
+.dock { position: fixed; left: 50%; bottom: var(--space-md); z-index: var(--z-sticky-nav); display: flex; align-items: center; gap: var(--space-3xs); padding: var(--space-3xs); overflow: hidden; border: 1px solid color-mix(in oklab, var(--color-bone) 22%, transparent); border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-night) 26%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--rim), var(--e3); translate: -50% 0; }
 .dock::after { content: ""; position: absolute; inset: auto var(--space-md) 0; height: 1px; background: color-mix(in oklab, var(--color-bone) 70%, transparent); transform: scaleX(0); transform-origin: left; }
 /* Each item is 32px tall; its tap area reaches past it so it is still easy to hit. */
 .dock a { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-width: 36px; min-height: 32px; padding: 0 var(--space-xs); border-radius: var(--radius-pill); color: var(--color-ink-2); font: 500 var(--text-sm)/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
@@ -129,7 +130,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .more__facts dt { color: var(--color-muted); }
 .more__facts dd { margin: 0; }
 .lift { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: var(--space-lg); background: color-mix(in oklab, var(--color-night) 76%, transparent); }
-.lift__card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); width: min(58rem, 100%); max-height: calc(100dvh - 2 * var(--space-lg)); overflow: auto; overscroll-behavior: contain; transform-origin: 0 0; cursor: auto; }
+.lift__card { box-shadow: var(--e4); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); width: min(58rem, 100%); max-height: calc(100dvh - 2 * var(--space-lg)); overflow: auto; overscroll-behavior: contain; transform-origin: 0 0; cursor: auto; }
 .lift__media { position: relative; display: grid; place-items: center; padding: var(--space-lg); background: color-mix(in oklab, var(--color-night) 45%, transparent); }
 .lift__media > * { width: 100%; }
 .lift__media .tile__art { align-self: stretch; min-height: 18rem; border-radius: calc(var(--radius-card) - var(--space-xs)); }
@@ -167,6 +168,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; translate: none; }
+/* A game's Play button takes the game's own colour, with the icon in a dark well like the game's "New game" key. */
+.btn--play { gap: var(--space-sm); padding: 0 var(--space-lg) 0 var(--space-2xs); border-color: var(--color-game); background: var(--color-game); color: var(--color-accent-ink); font-weight: 600; box-shadow: var(--e0); }
+.btn--play:hover { border-color: var(--color-game-2); background: var(--color-game-2); }
+.btn--play .icon { box-sizing: content-box; width: 0.875rem; height: 0.875rem; padding: 0.625rem; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-night) 20%, transparent); fill: currentColor; }
+.btn--play { justify-self: start; width: fit-content; }
+.tile .btn--play { margin-block: var(--space-2xs); }
+#the-abandoned-facility .tile__art img { object-position: 50% 62%; } /* on a phone's wide frame, keep the lit door and the pier */
 .btn--quiet { border-color: color-mix(in oklab, var(--color-ink) 45%, transparent); background: transparent; color: var(--color-ink); }
 .btn--quiet:hover { border-color: var(--color-ink); background: color-mix(in oklab, var(--color-ink) 10%, transparent); }
 .web__node:hover .web__label, .web__node:focus-visible .web__label { border-color: var(--color-ink); background: var(--color-paper-3); }
@@ -195,7 +203,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 
 /* Screens sit a little askew inside their card and pop forward when the card is pointed at, as on the earlier site. */
 .shot img, .tile__art img, .phones img { transition: transform var(--dur-long) var(--ease-out); }
-.shot img { transform: rotate(-2.5deg); border-radius: var(--space-xs); box-shadow: 0 var(--space-md) var(--space-xl) var(--color-night); }
+.shot img { transform: rotate(-2.5deg); border-radius: var(--space-xs); box-shadow: var(--e2); }
 .card:hover .shot img, .card:focus-within .shot img { transform: scale(1.08) translate(-1%, -2%); }
 .tile__art img { transform: scale(1.02); }
 .card:hover .tile__art img, .card:focus-within .tile__art img { transform: scale(1.12) rotate(-1.5deg) translate(-1.5%, -1.5%); }
@@ -230,6 +238,24 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 /* The agent-plugin cards (waymark, Morpheus): wider and shorter than an aside, with the mark beside the text; stacked again on a phone */
 #waymark .aside { max-width: var(--tile); grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-md); }
 #waymark .aside + .aside { margin-top: var(--space-md); }
+/* Contributions are side work, so they sit as small link chips that wrap into rows as more are added. */
+.contribs { display: flex; flex-wrap: wrap; gap: var(--space-sm); max-width: var(--tile); margin: 0; padding: 0; list-style: none; }
+.contrib { max-width: 20rem; border-radius: var(--space-sm); transition: border-color var(--dur-short) var(--ease-out); }
+.contrib:hover { border-color: color-mix(in oklab, var(--color-ice) 70%, transparent); }
+.contrib[open] { flex-basis: 100%; max-width: var(--tile); } /* opened, a chip becomes a full card in its own row */
+.contrib summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-sm); min-height: 44px; padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-md); list-style: none; cursor: pointer; }
+.contrib summary::-webkit-details-marker { display: none; }
+.contrib summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; border-radius: inherit; }
+.contrib__name { font-size: var(--text-sm); font-weight: 500; }
+.contrib__what { grid-column: 1; color: var(--color-muted); font-size: var(--text-xs); }
+.contrib__chev { grid-column: 2; grid-row: 1 / span 2; color: var(--color-muted); transition: rotate var(--dur-short) var(--ease-out); }
+.contrib[open] .contrib__chev { rotate: 90deg; transition: rotate var(--dur-spring) var(--ease-spring); }
+.contrib__more { display: grid; gap: var(--space-sm); padding: 0 var(--space-md) var(--space-md); font-size: var(--text-sm); }
+.contrib__more .actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: 0; }
+.contrib[open] .contrib__more { animation: contrib-open var(--dur-spring) var(--ease-spring) both; }
+@keyframes contrib-open { from { opacity: 0; translate: 0 calc(-1 * var(--space-xs)); } }
+@keyframes contrib-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .contrib[open] .contrib__more { animation-name: contrib-fade; animation-timing-function: linear; } .contrib__chev, .contrib[open] .contrib__chev { transition: none; } }
 #waymark .aside > * { grid-column: 2; }
 #waymark .aside__mark { grid-column: 1; grid-row: 1 / span 4; width: 3rem; height: 3rem; }
 @media (max-width: 40rem) { #waymark .aside { grid-template-columns: minmax(0, 1fr); } #waymark .aside > *, #waymark .aside__mark { grid-column: 1; grid-row: auto; } }
@@ -290,7 +316,7 @@ html:not(.webgl) .panel__text { max-width: none; }
 .film-play:hover { border-color: var(--color-ink); background: var(--color-night); }
 .film-play:active { color: var(--color-muted); }
 @media (pointer: coarse) { .film-play { min-height: 44px; } }
-.film { width: min(92vw, 64rem); max-width: none; max-height: none; padding: 0; overflow: visible; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-night); color: var(--color-ink); }
+.film { width: min(92vw, 64rem); max-width: none; max-height: none; padding: 0; overflow: visible; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-night); color: var(--color-ink); box-shadow: var(--e4); }
 .film::backdrop { background: color-mix(in oklab, var(--color-night) 84%, transparent); }
 .film video { display: block; width: 100%; height: auto; max-height: 86dvh; border-radius: inherit; background: var(--color-night); }
 .film iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 86dvh; border: 0; border-radius: inherit; background: var(--color-night); }

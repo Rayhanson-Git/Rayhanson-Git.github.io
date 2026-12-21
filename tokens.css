@@ -3,7 +3,7 @@
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
   --text-display-s: clamp(2rem, 3vw + 0.5rem, 3.125rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
   --text-section: clamp(1.625rem, 1.5vw + 1rem, 2.5rem); --text-title: clamp(1.125rem, 0.4vw + 0.9rem, 1.3125rem); --text-lead: clamp(1.0625rem, 0.2vw + 0.975rem, 1.1875rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --ease-hop: cubic-bezier(0.34, 2.1, 0.64, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --ease-hop: cubic-bezier(0.34, 2.1, 0.64, 1); --ease-spring: cubic-bezier(0.34, 1.45, 0.55, 1); --dur-spring: 450ms;
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --tile: clamp(26rem, 60vw, 40rem); --container: 90rem; --gutter: 4rem; --gap-columns: 2rem; --section-gap-s: 5.5rem; --section-gap: 7rem; --section-gap-l: 8.5rem;
@@ -14,9 +14,20 @@
   --color-night: oklch(11% 0.012 249); --color-bone: oklch(90% 0.031 77); --color-ice: oklch(73.2% 0.055 204);
   --color-haze: oklch(50.2% 0.066 201); --color-haze-2: oklch(46.4% 0.17 27);
   --color-goo: oklch(5% 0.008 249); --color-sheen: oklch(40% 0.03 201); --color-signal: oklch(62% 0.23 27);
+  --color-game: oklch(74% 0.16 45); --color-game-2: oklch(80% 0.13 50); /* the lit-door orange of The Abandoned Facility, for its Play button */
   --color-accent: oklch(58% 0.21 25); --color-accent-2: oklch(64% 0.2 25); --color-accent-ink: oklch(11% 0.012 249); --color-focus: oklch(73.2% 0.055 204);
   --font-display: "Clash Display", ui-sans-serif, system-ui, sans-serif; --font-body: "Switzer", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body); --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --radius-card: 18px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --radius-card: 18px; --radius-pill: 999px; --rule-hair: 1px;
+  /* Elevation: a hairline ring plus faint layers whose offset and blur double, lit from straight above, in the night hue.
+     e0 controls and labels, e1 resting cards, e2 things lifted off a card, e3 floating bars, e4 dialogs. Never animate these. */
+  --sh: 11% 0.012 249;
+  --ring: 0 0 0 0.5px oklch(var(--sh) / 0.55);
+  --e0: var(--ring), 0 1px 2px oklch(var(--sh) / 0.2);
+  --e1: var(--ring), 0 1px 2px oklch(var(--sh) / 0.16), 0 2px 4px oklch(var(--sh) / 0.13), 0 4px 8px oklch(var(--sh) / 0.1);
+  --e2: var(--ring), 0 1px 2px oklch(var(--sh) / 0.16), 0 2px 4px oklch(var(--sh) / 0.14), 0 4px 8px -2px oklch(var(--sh) / 0.12), 0 8px 16px -4px oklch(var(--sh) / 0.11), 0 16px 32px -8px oklch(var(--sh) / 0.1);
+  --e3: var(--ring), 0 2px 4px oklch(var(--sh) / 0.3), 0 4px 8px -2px oklch(var(--sh) / 0.3), 0 8px 16px -4px oklch(var(--sh) / 0.12), 0 16px 32px -8px oklch(var(--sh) / 0.11), 0 32px 64px -16px oklch(var(--sh) / 0.1);
+  --e4: var(--ring), 0 4px 8px -2px oklch(var(--sh) / 0.3), 0 8px 16px -4px oklch(var(--sh) / 0.3), 0 16px 32px -8px oklch(var(--sh) / 0.12), 0 32px 64px -16px oklch(var(--sh) / 0.11), 0 48px 96px -24px oklch(var(--sh) / 0.1);
+  --rim: inset 0 1px 0 oklch(90% 0.031 77 / 0.08);
   --tracking-display: -0.015em; --display-weight: 600; --nav-height: 72px;
   --goo-rim: 0.26;
 }

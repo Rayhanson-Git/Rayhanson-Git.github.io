@@ -152,7 +152,7 @@
     }
   });
 
-  // Every command block gets a copy button: just the icon, with a "Copy" tip on hover or focus that turns into "Copied".
+  // Every command block gets a copy button: just the icon, which grows left to show "Copy" on hover or focus and says "Copied" after a click.
   // It is added here, so without script there is no dead button.
   const COPIED_FOR_MS = 2000;
   document.querySelectorAll('pre').forEach((pre) => {
@@ -163,15 +163,15 @@
     button.type = 'button';
     button.className = 'copy-code';
     button.setAttribute('aria-label', 'Copy command');
-    button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-code__tip" aria-hidden="true">Copy</span><span class="visually-hidden" aria-live="polite"></span>';
-    const tip = button.querySelector('.copy-code__tip'), said = button.querySelector('[aria-live]');
+    button.innerHTML = '<span class="copy-code__label" aria-hidden="true"><span>Copy</span></span><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="visually-hidden" aria-live="polite"></span>';
+    const tip = button.querySelector('.copy-code__label > span'), said = button.querySelector('[aria-live]');
     let timer;
     button.addEventListener('click', async () => {
       let text = 'Copied';
       try {
         await navigator.clipboard.writeText(pre.textContent);
       } catch {
-        text = 'Select the text to copy';
+        text = 'Select to copy';
       }
       tip.textContent = said.textContent = text;
       button.classList.remove('is-copied');
