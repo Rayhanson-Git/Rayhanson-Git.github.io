@@ -2,7 +2,7 @@
 .sound-player { padding: var(--space-xl); scroll-margin-top: var(--space-xl); }
 .player-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-md); }
 .player-heading > div { display: grid; gap: var(--space-sm); }
-.sound-duration { color: var(--color-accent); font-size: var(--text-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sound-duration { color: var(--color-accent-text); font-size: var(--text-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sound-waveform { width: 100%; }
 .sound-player audio { width: 100%; min-height: 54px; accent-color: var(--color-accent); }
 .player-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-md); color: var(--color-ink-2); font-size: var(--text-sm); }
