@@ -519,7 +519,7 @@ html:not(.webgl) .panel__text { max-width: none; }
 
 @media (max-width: 40rem) {
   .brand img { height: 40px; }
-  .motion { bottom: calc(var(--space-md) + var(--space-2xl)); } /* clear of the floating bar */
+  .motion { top: calc(var(--space-lg) - 2px); bottom: auto; } /* top right, level with the logo: above the floating bar it sat on the hero's buttons */
   .footer { padding-bottom: var(--space-3xl); } /* the copyright line clears the floating bar */
   .facts { padding-inline: var(--space-md); }
   .facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
@@ -538,6 +538,20 @@ html:not(.webgl) .panel__text { max-width: none; }
 }
 
 /* On paper nothing has scrolled into view, so nothing may wait for it. */
+/* A short upright phone: the name, the list and the buttons sit closer, so the buttons clear the floating bar. */
+@media (max-aspect-ratio: 9 / 10) and (max-height: 760px) {
+  .hero { padding-top: calc(25dvh + var(--space-xs)); }
+  .hero__text { gap: var(--space-sm); }
+  .does { margin-block: 0; padding-block: var(--space-sm); gap: var(--space-xs); }
+}
+@media (max-aspect-ratio: 9 / 10) and (max-height: 700px) {
+  .does { padding-block: var(--space-xs); }
+}
+@media (max-aspect-ratio: 9 / 10) and (max-height: 650px) {
+  .hero__text { gap: var(--space-xs); }
+  .does { gap: var(--space-2xs); }
+}
+
 @media print {
   .js [data-reveal], .js [data-reveal].is-in { opacity: 1; animation: none; }
   .film-play { display: none; } /* nothing to play on paper */
