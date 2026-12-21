@@ -34,3 +34,4 @@
 @media (min-width: 46.01rem) {
   .mp-map ~ .facts > div, .mp-walk ~ .facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); }
 }
+@media (pointer: coarse) { .mp-credits dt a { display: inline-flex; align-items: center; min-height: 44px; } } /* a finger-sized target, as in the footer */

@@ -17,7 +17,7 @@ h1 em, h2 em { font-style: normal; }
 /* Opening: the name, what kind of work it is, the way in, then the facts in a tile */
 .case-hero { padding-top: var(--space-xl); }
 .case-hero h1 { font-size: var(--text-display-s); font-weight: 500; }
-.kind { color: var(--color-accent-2); font: 500 var(--text-title)/1.25 var(--font-body); }
+.kind { color: var(--color-accent-text); font: 500 var(--text-title)/1.25 var(--font-body); }
 .case-subtitle { color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.45; }
 .project-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin: var(--space-lg) 0 0; }
 .project-meta dt { color: var(--color-muted); font-size: var(--text-sm); }
@@ -66,6 +66,7 @@ dialog::backdrop { background: color-mix(in oklab, var(--color-night) 82%, trans
 .prototype-cta { padding: var(--space-xl); }
 .prototype-cta > p:not([class]) { color: var(--color-ink-2); }
 .creative-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm) var(--space-lg); align-items: center; }
+.creative-next .btn--next { margin-inline-start: auto; } /* Next always closes the row on the right, also when the row wraps */
 
 @media (max-width: 60rem) {
   .case-section { grid-template-columns: minmax(0, 1fr); }
