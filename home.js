@@ -349,35 +349,78 @@
     ['pause', 'ended', 'emptied', 'error'].forEach((type) => audio.addEventListener(type, stop));
   }
 
+  // The dock darkens while it sits over a light picture (marked data-light), so its labels stay readable.
+  const dockBar = document.querySelector('.dock'), lights = document.querySelectorAll('[data-light]');
+  if (dockBar && lights.length && 'IntersectionObserver' in window) {
+    const over = new Set();
+    let io;
+    const watch = () => {
+      if (io) io.disconnect();
+      over.clear();
+      const r = dockBar.getBoundingClientRect(), h = window.innerHeight;
+      io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? over.add(e.target) : over.delete(e.target)));
+        dockBar.classList.toggle('is-on-light', over.size > 0);
+      }, { rootMargin: `${-Math.round(r.top)}px 0px ${-Math.round(h - r.bottom)}px 0px` }); // only the band the dock sits in
+      lights.forEach((el) => io.observe(el));
+    };
+    watch();
+    window.addEventListener('resize', watch);
+  }
+
   // Contribution pills step aside for the one that opens: any neighbour its card would cover glides out of the way.
   const pills = [...document.querySelectorAll('.contrib')];
   if (pills.length > 1) {
-    const GAP = 12;
-    const settle = () => pills.forEach((p) => { p.style.removeProperty('--push-x'); p.style.removeProperty('--push-y'); });
+    const GAP = 12, list = pills[0].parentElement;
+    const settle = () => {
+      pills.forEach((p) => { p.style.removeProperty('--push-x'); p.style.removeProperty('--push-y'); });
+      list.style.removeProperty('--push-room');
+    };
+    const push = (p, x, y) => { p.style.setProperty('--push-x', `${x}px`); p.style.setProperty('--push-y', `${y}px`); };
     const open = (pill) => {
       const card = pill.querySelector('.contrib__card').getBoundingClientRect(); // the clip leaves its layout box at full size
       pill.style.setProperty('--card-w', `${card.width}px`);
       pill.style.setProperty('--card-h', `${card.height}px`);
-      pills.forEach((other) => {
-        if (other === pill) return;
-        const px = parseFloat(other.style.getPropertyValue('--push-x')) || 0, py = parseFloat(other.style.getPropertyValue('--push-y')) || 0;
-        const r = other.getBoundingClientRect(), left = r.left - px, right = r.right - px, top = r.top - py, bottom = r.bottom - py;
-        const covered = left < card.right + GAP && right > card.left - GAP && top < card.bottom + GAP && bottom > card.top - GAP;
-        if (!covered) { other.style.removeProperty('--push-x'); other.style.removeProperty('--push-y'); return; }
-        const dx = (left + right) / 2 > (card.left + card.right) / 2 ? card.right + GAP - left : card.left - GAP - right;
-        const dy = card.bottom + GAP - top; // pills above the card's top are never covered: it opens downward
-        const sideways = Math.abs(dx) <= dy && left + dx >= 0 && right + dx <= document.documentElement.clientWidth;
-        other.style.setProperty('--push-x', sideways ? `${dx}px` : '0px');
-        other.style.setProperty('--push-y', sideways ? '0px' : `${dy}px`);
+      // Where each neighbour rests, without the push it may already have
+      const others = pills.filter((o) => o !== pill).map((o) => {
+        const r = o.getBoundingClientRect(), px = parseFloat(o.style.getPropertyValue('--push-x')) || 0, py = parseFloat(o.style.getPropertyValue('--push-y')) || 0;
+        return { o, left: r.left - px, right: r.right - px, top: r.top - py, bottom: r.bottom - py };
       });
+      let from = Infinity;
+      others.forEach((r) => {
+        const covered = r.left < card.right + GAP && r.right > card.left - GAP && r.top < card.bottom + GAP && r.bottom > card.top - GAP;
+        if (!covered) return push(r.o, 0, 0);
+        const dx = (r.left + r.right) / 2 > (card.left + card.right) / 2 ? card.right + GAP - r.left : card.left - GAP - r.right;
+        const dy = card.bottom + GAP - r.top; // pills above the card's top are never covered: it opens downward
+        if (Math.abs(dx) <= dy && r.left + dx >= 0 && r.right + dx <= document.documentElement.clientWidth) push(r.o, dx, 0);
+        else from = Math.min(from, r.top);
+      });
+      // Pills pushed down move together with every pill below them, so they keep their layout and never land on each
+      // other; the list grows by what they and the card reach past it, so nothing covers the next section.
+      const dy = from < Infinity ? card.bottom + GAP - from : 0;
+      let reach = card.bottom;
+      others.forEach((r) => { if (dy && r.top >= from - 1) { push(r.o, 0, dy); reach = Math.max(reach, r.bottom + dy); } });
+      const room = parseFloat(list.style.getPropertyValue('--push-room')) || 0, end = list.getBoundingClientRect().bottom - room;
+      list.style.setProperty('--push-room', `${Math.max(0, reach + GAP - end)}px`);
     };
     pills.forEach((pill) => {
       const held = () => pill.matches(':focus-visible, :has(:focus-visible)');
       pill.addEventListener('pointerenter', () => open(pill));
       pill.addEventListener('focusin', () => { if (held()) open(pill); });
-      // Only keyboard focus holds a card open (held, above); a mouse click inside it doesn't, so leaving always folds it back.
-      pill.addEventListener('pointerleave', () => { if (!held()) settle(); });
-      pill.addEventListener('focusout', (e) => { if (!pill.contains(e.relatedTarget) && !pill.matches(':hover')) settle(); });
+      // Only keyboard focus holds a card open (held, above); a mouse click inside it doesn't, so leaving always folds it
+      // back. A touch "leaves" right after its tap while the card stays open, so touch waits for a tap elsewhere.
+      pill.addEventListener('pointerleave', (e) => {
+        pill.classList.remove('is-shut');
+        if (e.pointerType === 'mouse' && !held()) settle();
+      });
+      pill.addEventListener('focusout', (e) => {
+        if (pill.contains(e.relatedTarget)) return;
+        pill.classList.remove('is-shut');
+        if (!pill.matches(':hover')) settle();
+      });
+      // Escape folds an open card back until the pointer or focus leaves it (WCAG 1.4.13)
+      pill.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pill.classList.contains('is-shut')) { pill.classList.add('is-shut'); settle(); } });
     });
+    document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.contrib')) settle(); });
   }
 })();

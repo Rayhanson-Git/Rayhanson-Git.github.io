@@ -23,13 +23,13 @@
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap"><!-- Fontshare serves only the first family of a combined request -->
-  <link rel="preload" as="style" href="tokens.css?v=20261221c">
+  <link rel="preload" as="style" href="tokens.css?v=20261221r">
   <link rel="preload" as="style" href="base.css?v=20261116a">
-  <link rel="stylesheet" href="home.css?v=20261221d">
+  <link rel="stylesheet" href="home.css?v=20261221r">
   <script>document.documentElement.classList.add('js');</script>
   <script src="scene.js?v=20261221a" defer></script>
   <script src="grip.js?v=20261220h" defer></script>
-  <script src="home.js?v=20261220g" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="home.js?v=20261221r" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script src="download.js?v=20261116a" defer></script>
   <script src="lift.js?v=20261220i" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://rayhanson.tech/#site", "url": "https://rayhanson.tech/", "name": "Harvey Rayhanson", "inLanguage": "en", "publisher": {"@id": "https://rayhanson.tech/#harvey"}}, {"@type": "ProfilePage", "@id": "https://rayhanson.tech/#profile", "url": "https://rayhanson.tech/", "name": "Harvey Rayhanson", "isPartOf": {"@id": "https://rayhanson.tech/#site"}, "mainEntity": {"@id": "https://rayhanson.tech/#harvey"}}, {"@type": "Person", "@id": "https://rayhanson.tech/#harvey", "name": "Harvey Rayhanson", "givenName": "Harvey", "familyName": "Rayhanson", "alternateName": "Harvey Chowdhury", "url": "https://rayhanson.tech/", "jobTitle": ["Media Artist", "Graphic Designer", "AI Engineer"], "knowsAbout": ["AI systems", "Model Context Protocol", "Product design", "Creative coding", "Sound design"], "sameAs": ["https://www.linkedin.com/in/rayhason/", "https://www.instagram.com/AlexRayhanson/", "https://x.com/AlexRayhanson", "https://github.com/Rayhanson-Git", "https://youtube.com/@RayBitsGaming"]}]}</script>
@@ -99,7 +99,7 @@
           <a class="web__node" href="#orbit-playground" data-node="orbit" data-x="0.44" data-y="0.74" data-r="0.09" data-links="wasp"><span class="web__label">Orbit Playground</span></a>
           <a class="web__node" href="#wasp-dodge" data-node="wasp" data-x="0.1" data-y="0.5" data-r="0.09"><span class="web__label">Wasp Dodge+</span></a>
           <a class="web__node" href="#waymark" data-node="waymark" data-x="-0.15" data-y="0.18" data-r="0.08" data-links="enigma"><span class="web__label">waymark</span></a>
-          <a class="web__node" href="#morpheus" data-node="morpheus" data-x="0.06" data-y="-0.4" data-r="0.08" data-links="enigma"><span class="web__label">Morpheus</span></a>
+          <a class="web__node" href="#morpheus" data-node="morpheus" data-x="0.08" data-y="-0.7" data-r="0.08" data-links="enigma"><span class="web__label">Morpheus</span></a>
           <a class="web__node" href="#handoff" data-node="handoff" data-x="0.66" data-y="-0.88" data-r="0.1" data-links="leaveby"><span class="web__label">Handoff</span></a>
           <a class="web__node" href="#the-abandoned-facility" data-node="facility" data-x="-0.16" data-y="0.76" data-r="0.09" data-links="wasp"><span class="web__label">The Abandoned Facility</span></a>
         </nav>
@@ -225,7 +225,7 @@
             <ul class="tags"><li>Product design</li><li>Expo</li><li>React Native</li><li>Supabase</li></ul>
             <div class="more" hidden>
               <p>It began with seven interviews about how students borrow cameras, laptops and other gear from labs and clubs.</p>
-              <dl class="more__facts"><div><dt>Context</dt><dd>MTEC 3200, Project 2</dd></div><div><dt>Research</dt><dd>Seven interviews, then two rounds of testing</dd></div><div><dt>Built with</dt><dd>Expo, React Native, TypeScript, Supabase</dd></div><div><dt>Status</dt><dd>Version 1.3.0, runs in Expo Go</dd></div></dl>
+              <dl class="more__facts"><div><dt>Context</dt><dd>MTEC 3200, Project&nbsp;2</dd></div><div><dt>Research</dt><dd>Seven interviews, then two rounds of testing</dd></div><div><dt>Built with</dt><dd>Expo, React Native, TypeScript, Supabase</dd></div><div><dt>Status</dt><dd>Version 1.3.0, built for Expo Go</dd></div></dl>
             </div>
             <p class="actions card-actions"><a class="btn" href="projects/handoff/"><svg class="icon" aria-hidden="true"><use href="#i-read"/></svg>View the Handoff case study</a><a class="btn btn--github" href="https://github.com/Rayhanson-Git/project-2-MTEC-3200" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-gh"/></svg>Handoff on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a><button class="text-link peek" type="button" data-peek>Quick look<span class="visually-hidden">, Handoff</span></button></p>
           </article>
@@ -415,13 +415,13 @@
           <p class="note">Work I’ve added to other people’s projects.</p>
         </div>
         <ul class="contribs" data-reveal>
-          <li class="contrib" tabindex="0"><div class="contrib__card card"><p class="contrib__head"><span class="contrib__name">WallpaperMachine</span><span class="contrib__what">Stopped a Steam sign-in lockout</span></p>
-            <div class="contrib__more"><div><p>WallpaperMachine plays Wallpaper Engine wallpapers on a Mac. When Steam began limiting sign-ins, its Workshop queue kept starting new downloads, and each refused sign-in kept the account locked: 331 of them in 15 minutes. I reported it and fixed it in three merged pull requests. Waiting downloads now pause as soon as one meets the limit, a follow-up keeps free slots empty while a refused download is still stopping, and a test target builds on Xcode 26.</p>
+          <li class="contrib"><div class="contrib__card card"><p class="contrib__head"><span class="contrib__name">WallpaperMachine</span><span class="contrib__what">Stopped a Steam sign-in lockout</span></p>
+            <div class="contrib__more"><div><p>WallpaperMachine plays Wallpaper Engine wallpapers on a Mac. When Steam began limiting sign-ins, its Workshop queue kept starting new downloads, and each refused sign-in kept the account locked: 331 of them in 15 minutes. I reported it and fixed it in two merged pull requests; a third made its tests build on Xcode 26. Waiting downloads now pause as soon as one meets the limit, a follow-up keeps free slots empty while a refused download is still stopping, and a test target builds on Xcode 26.</p>
             <p class="actions"><a class="btn" href="projects/wallpapermachine/"><svg class="icon" aria-hidden="true"><use href="#i-read"/></svg>View the case study</a><a class="btn btn--github" href="https://github.com/MMFoundation/WallpaperMachine/pulls?q=is%3Apr+author%3ARayhanson-Git" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-gh"/></svg>See the pull requests<span class="visually-hidden"> (opens in a new tab)</span></a></p></div></div></div></li>
-          <li class="contrib" tabindex="0"><div class="contrib__card card"><p class="contrib__head"><span class="contrib__name">Tesseract MCP</span><span class="contrib__what">Safe shared writes for many agents</span></p>
+          <li class="contrib"><div class="contrib__card card"><p class="contrib__head"><span class="contrib__name">Tesseract MCP</span><span class="contrib__what">Safe shared writes for many agents</span></p>
             <div class="contrib__more"><div><p>Tesseract is Taimoor’s memory server for AI agents, kept in a plain-Markdown Obsidian vault. My merged pull request made create-only writes atomic and gave each agent its own name. Before that, my work to run it on macOS and Linux was merged with me as co-author, and three reports of mine led to fixes. Tesseract is also what inspired <a href="projects/enigma/">Enigma MCP</a>.</p>
             <p class="actions"><a class="btn" href="projects/tesseract/"><svg class="icon" aria-hidden="true"><use href="#i-read"/></svg>View the case study</a><a class="btn btn--github" href="https://github.com/DeepExtrema/tesseract/pull/21" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-gh"/></svg>The pull request<span class="visually-hidden"> (opens in a new tab)</span></a></p></div></div></div></li>
-          <li class="contrib" tabindex="0"><div class="contrib__card card"><p class="contrib__head"><span class="contrib__name">Hermes Agent</span><span class="contrib__what">Morpheus in its plugin catalogue</span></p>
+          <li class="contrib"><div class="contrib__card card"><p class="contrib__head"><span class="contrib__name">Hermes Agent</span><span class="contrib__what">Morpheus in its plugin catalogue</span></p>
             <div class="contrib__more"><div><p>Hermes Agent is Nous Research’s open-source AI agent. My open pull request adds Morpheus to its plugin catalogue: one entry pinned to a reviewed release that states what the plugin reads, sends and stores.</p>
             <p class="actions"><a class="btn" href="projects/hermes-catalog/"><svg class="icon" aria-hidden="true"><use href="#i-read"/></svg>View the case study</a><a class="btn btn--github" href="https://github.com/NousResearch/hermes-agent/pull/173849" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-gh"/></svg>The pull request<span class="visually-hidden"> (opens in a new tab)</span></a></p></div></div></div></li>
         </ul>
@@ -514,7 +514,7 @@
           <dl class="facts card" data-tilt data-reveal style="--i:2">
             <div><dt>AI systems and agents</dt><dd>MCP servers, multi-agent setups across Claude Code, Codex, and OpenClaw, hybrid retrieval, knowledge graphs, and evaluation sets. Shown in Enigma MCP.</dd></div>
             <div><dt>What my projects are built in</dt><dd>Rust for Enigma MCP. Swift with AppKit and SwiftUI for Stanza. TypeScript and React with Next.js for JimBro and LeaveBy. Expo and React Native with Supabase for Handoff. TypeScript for waymark. Python for Morpheus. Python for the Tesseract contribution. React, Three.js, and p5.js for the creative pieces. Twine for The Abandoned Facility.</dd></div>
-            <div><dt>Product design</dt><dd>Flows, wireframes, and interactive prototypes, through to live web apps that keep their data on your device. Shown in GymLog, LeaveBy, JimBro, and Handoff.</dd></div>
+            <div><dt>Product design</dt><dd>Flows, wireframes, and interactive prototypes, through to live web apps that keep their data on your device (GymLog, LeaveBy, JimBro) and a phone app on a shared database (Handoff).</dd></div>
             <div><dt>Creative code</dt><dd>Webcam gesture tracking, generative visuals, real-time shaders, and browser games. Shown in Gesture Particles, Virtual Theremin, and the living web behind this page.</dd></div>
             <div><dt>Media</dt><dd>Graphic design, sound design in Adobe Audition, photography, and video editing. Shown in Studio Apartment Evening and the Devil May Cry GMV.</dd></div>
             <div><dt>Quality</dt><dd>Automated tests, retrieval and speed measurements, builds on three operating systems, and checks for keyboard use and reduced motion.</dd></div>

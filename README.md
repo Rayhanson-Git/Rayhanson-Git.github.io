@@ -43,7 +43,7 @@ Harvey Rayhanson’s portfolio: AI systems, product design, creative code and so
 | **The Abandoned Facility** | A choice-driven Twine mystery on a flooded radio station, with eight puzzles and seven endings. | [Project](https://rayhanson.tech/projects/the-abandoned-facility/) · [Play it](https://rayhanson.tech/The-Abandoned-Facility/) · [Repository](https://github.com/Rayhanson-Git/The-Abandoned-Facility) |
 | **waymark** | A Claude Code mod that shows a project’s progress in one line above the prompt, counted from local tickets or a checklist, and asks Claude to keep the plan current. | [Case study](https://rayhanson.tech/projects/waymark/) · [Repository](https://github.com/Rayhanson-Git/waymark) |
 | **Morpheus** | A Hermes Agent plugin that re-reads recent conversations once a day and proposes the few facts worth keeping, each with the sentence it came from, and saves only the ones you approve. | [Case study](https://rayhanson.tech/projects/morpheus/) · [Repository](https://github.com/Rayhanson-Git/hermes-morpheus) |
-| **Tesseract MCP** (side contribution) | Two pull requests and three reports for Taimoor’s memory server for AI agents: atomic create-only writes and per-agent identity, macOS and Linux support merged as co-authored work, and fixes for the risks the reports found. | [Summary](https://rayhanson.tech/projects/tesseract/) · [Pull request](https://github.com/DeepExtrema/tesseract/pull/21) |
+| **Tesseract MCP** (side contribution) | Two pull requests and three reports for Taimoor’s memory server for AI agents: atomic create-only writes and per-agent identity, macOS and Linux support merged as co-authored work, and three reports that led to fixes in the project. | [Summary](https://rayhanson.tech/projects/tesseract/) · [Pull request](https://github.com/DeepExtrema/tesseract/pull/21) |
 | **WallpaperMachine** (side contribution) | Three merged pull requests to an open-source macOS wallpaper app: the Steam Workshop download queue pauses when Steam limits sign-ins, and a test target builds on Xcode 26. | [Summary](https://rayhanson.tech/projects/wallpapermachine/) |
 | **Hermes Agent** (side contribution, open) | A pull request adding the Morpheus memory plugin to Hermes Agent’s plugin catalogue, pinned to a reviewed release. | [Summary](https://rayhanson.tech/projects/hermes-catalog/) |
 
@@ -92,7 +92,7 @@ Open [localhost:8080](http://localhost:8080). You can also open `index.html` dir
 | `projects/stanza/` | Stanza case study, with the style frames and build steps |
 | `projects/waymark/` | waymark case study, with how it works and install steps |
 | `projects/morpheus/` | Morpheus case study, with how a fact is found and install steps |
-| `projects/tesseract/` | A short page on one contribution to another author’s project |
+| `projects/tesseract/` | A short page on two pull requests and three reports for another author’s project |
 | `projects/hermes-catalog/` | A short page on an open pull request to another project |
 | `projects/wallpapermachine/` | A short page on a bug report and three fixes for another project |
 | `projects/jimbro/` | Unified gym companion case study, inspiration, project origins and working-app previews |

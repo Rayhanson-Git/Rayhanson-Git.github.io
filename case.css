@@ -21,7 +21,7 @@ h1 em, h2 em { font-style: normal; }
 .case-subtitle { color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.45; }
 .project-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin: var(--space-lg) 0 0; }
 .project-meta dt { color: var(--color-muted); font-size: var(--text-sm); }
-.project-meta dd { margin: 0; overflow-wrap: anywhere; }
+.project-meta dd { margin: 0; overflow-wrap: anywhere; text-wrap: pretty; }
 .project-alias { display: block; color: var(--color-muted); font-size: var(--text-sm); }
 
 /* A section: its heading on the ground, its story in a tile beside it */
@@ -117,7 +117,7 @@ pre { margin: var(--space-xs) 0 0; padding: var(--space-sm) var(--space-md); ove
 .copy-code__label > span { min-width: 0; overflow: hidden; white-space: nowrap; }
 .copy-code:hover .copy-code__label, .copy-code:focus-visible .copy-code__label, .copy-code.is-copied .copy-code__label { grid-template-columns: 1fr; opacity: 1; margin-inline-end: var(--space-2xs); transition: grid-template-columns var(--dur-spring) var(--ease-spring), opacity var(--dur-short) var(--ease-out), margin var(--dur-spring) var(--ease-spring); } /* opens on a spring, closes plainly and faster */
 @media (pointer: coarse) { .copy-code { min-width: 44px; height: 44px; padding-inline: 13px; } }
-@media (prefers-reduced-motion: reduce) { .copy-code:hover { animation: none; } .copy-code__label, .copy-code:hover .copy-code__label, .copy-code:focus-visible .copy-code__label, .copy-code.is-copied .copy-code__label { transition: opacity var(--dur-short) linear; } }
+@media (prefers-reduced-motion: reduce) { .copy-code:hover { animation: none; } .copy-code__label, .copy-code:hover .copy-code__label, .copy-code:focus-visible .copy-code__label, .copy-code.is-copied .copy-code__label { transition: opacity var(--dur-short) linear !important; } } /* beats base.css's 0.01ms kill: the fade stays */
 
 /* A table of measurements: the operation on the left, its numbers ranged right so they line up. */
 .bench { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }

@@ -32,7 +32,6 @@
   --e4: var(--ring), 0 4px 8px -2px oklch(var(--sh) / 0.3), 0 8px 16px -4px oklch(var(--sh) / 0.3), 0 16px 32px -8px oklch(var(--sh) / 0.12), 0 32px 64px -16px oklch(var(--sh) / 0.11), 0 48px 96px -24px oklch(var(--sh) / 0.1);
   /* Pictures sitting on a dark card need deeper shadows than cards on the page to read at all; same doubling layers. */
   --e-media: 0 0 0 1px oklch(100% 0 0 / 0.07), 0 2px 4px oklch(0% 0 0 / 0.45), 0 6px 12px -2px oklch(0% 0 0 / 0.5), 0 14px 28px -6px oklch(0% 0 0 / 0.55), 0 28px 48px -12px oklch(0% 0 0 / 0.5);
-  --e-media-lift: 0 0 0 1px oklch(100% 0 0 / 0.1), 0 4px 8px oklch(0% 0 0 / 0.5), 0 10px 20px -4px oklch(0% 0 0 / 0.55), 0 22px 40px -8px oklch(0% 0 0 / 0.6), 0 40px 72px -16px oklch(0% 0 0 / 0.55);
   /* Cards on the navy ground: the same doubling layers in pure black, a step under the pictures', plus the top-edge rim. */
   --e-card: var(--rim), 0 1px 2px oklch(0% 0 0 / 0.35), 0 3px 6px -1px oklch(0% 0 0 / 0.32), 0 8px 16px -4px oklch(0% 0 0 / 0.3), 0 18px 32px -10px oklch(0% 0 0 / 0.28), 0 32px 56px -16px oklch(0% 0 0 / 0.24);
   /* Buttons on dark cards: the same doubling layers, pure black so they read on teal. */
