@@ -254,13 +254,22 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 /* A pill holds the name and one line. Hover or focus grows that same surface into a card, wiping it open
    sideways and down from the pill's corner (a clip, so nothing around it moves). Alternate pills open leftward. */
 .contrib { --pill-w: 16rem; --pill-h: 3.5rem; --open: 26rem; position: relative; width: var(--pill-w); height: var(--pill-h); border-radius: calc(var(--pill-h) / 2); outline-offset: 3px; filter: drop-shadow(0 1px 1px oklch(var(--sh) / 0.3)); transition: filter 300ms var(--ease-out); }
-.contrib:nth-child(even) { translate: 0 var(--space-md); } /* a gentle zig-zag instead of a grid */
+.contrib { translate: var(--push-x, 0px) calc(var(--zig, 0px) + var(--push-y, 0px)); transition: filter 300ms var(--ease-out), translate 300ms var(--ease-out) 120ms; } /* neighbours pushed aside by home.js */
+.contribs:has(.contrib:is(:hover, :focus-within)) .contrib { transition: filter 300ms var(--ease-out), translate 600ms cubic-bezier(0.22, 1, 0.36, 1) 150ms; } /* they move with the card that opens */
+.contrib:nth-child(even) { --zig: var(--space-md); } /* a gentle zig-zag instead of a grid */
+.contribs:has(> :nth-child(5)) .contrib { --pill-w: 14rem; } /* more pills than fit: they shrink to make room */
+.contribs:has(> :nth-child(7)) .contrib { --pill-w: 12rem; --pill-h: 3.25rem; }
 .contrib__card { position: absolute; inset: 0 auto auto 0; z-index: 1; display: grid; width: min(var(--open), calc(100vw - 2 * var(--gutter, 1rem))); padding: 0; border: 0; box-shadow: none; overflow: visible; clip-path: inset(0 calc(100% - var(--pill-w)) calc(100% - var(--pill-h)) 0 round calc(var(--pill-h) / 2)); transition: clip-path 300ms cubic-bezier(0.55, 0, 0.75, 0.3) 120ms; }
 .contrib:nth-child(even) .contrib__card { inset: 0 0 auto auto; clip-path: inset(0 0 calc(100% - var(--pill-h)) calc(100% - var(--pill-w)) round calc(var(--pill-h) / 2)); }
 .contrib:nth-child(even) .contrib__head { margin-inline-start: auto; }
 .contrib:is(:hover, :focus-within) { z-index: 3; filter: drop-shadow(0 2px 3px oklch(var(--sh) / 0.35)) drop-shadow(0 12px 24px oklch(var(--sh) / 0.45)); transition-delay: 150ms; } /* the same layered lift as --e3, drawn as filters so the clip can't cut it */
 .contrib:is(:hover, :focus-within) .contrib__card { clip-path: inset(0 0 0 0 round var(--space-md)); transition: clip-path 600ms cubic-bezier(0.22, 1, 0.36, 1) 150ms; } /* 150ms of rest first, so a passing pointer doesn't open it */
 .contrib:focus-visible { outline: 2px solid var(--color-focus); }
+.contribs:has(.contrib:is(:hover, :focus-within)) { position: relative; z-index: var(--z-raised, 5); } /* the reveal makes the list its own layer, so the next section's heading would sit over an open card and take its clicks */
+/* While a card unfolds, the part its clip hasn't reached can't be hovered, so a pointer heading for a button
+   would close it. This invisible area covers the finished card from the first moment of hover. */
+.contrib:is(:hover, :focus-within)::after { content: ""; position: absolute; inset: 0 auto auto 0; z-index: 0; width: var(--card-w, var(--open)); height: var(--card-h, 18rem); }
+.contrib:nth-child(even):is(:hover, :focus-within)::after { inset: 0 0 auto auto; }
 .contrib__head { display: grid; align-content: center; width: var(--pill-w); height: var(--pill-h); margin: 0; padding: 0 var(--space-lg); }
 .contrib__name { font-size: var(--text-sm); font-weight: 500; }
 .contrib__what { overflow: hidden; color: var(--color-muted); font-size: var(--text-xs); text-overflow: ellipsis; white-space: nowrap; }
@@ -269,8 +278,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .contrib:is(:hover, :focus-within) .contrib__more p:not(.actions) { opacity: 1; translate: 0 0; transition: opacity 420ms var(--ease-out) 330ms, translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 330ms; }
 .contrib:is(:hover, :focus-within) .contrib__more .actions { opacity: 1; translate: 0 0; transition: opacity 420ms var(--ease-out) 390ms, translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 390ms; }
 .contrib__more .actions { gap: var(--space-xs); margin: 0; }
-@media (max-width: 40rem) { .contrib { --pill-w: 100%; width: 100%; } .contrib:nth-child(even) { translate: none; } .contrib__card, .contrib:nth-child(even) .contrib__card { inset: 0 auto auto 0; width: 100%; } .contrib:nth-child(even) .contrib__head { margin-inline-start: 0; } .contrib__head { width: 100%; } } /* phones: one pill per row, opening downward */
-@media (prefers-reduced-motion: reduce) { .contrib__card, .contrib:is(:hover, :focus-within) .contrib__card { transition: none; } .contrib__more p:not(.actions), .contrib__more .actions, .contrib:is(:hover, :focus-within) .contrib__more :is(p, .actions) { translate: none; transition: opacity 150ms linear; } }
+@media (max-width: 40rem) { .contrib, .contribs:has(> :nth-child(5)) .contrib, .contribs:has(> :nth-child(7)) .contrib { --pill-w: 100%; width: 100%; } .contrib:nth-child(even) { --zig: 0px; } .contrib__card, .contrib:nth-child(even) .contrib__card { inset: 0 auto auto 0; width: 100%; } .contrib:nth-child(even) .contrib__head { margin-inline-start: 0; } .contrib__head { width: 100%; } } /* phones: one pill per row, opening downward */
+@media (prefers-reduced-motion: reduce) { .contrib, .contribs:has(.contrib:is(:hover, :focus-within)) .contrib, .contrib__card, .contrib:is(:hover, :focus-within) .contrib__card { transition: none; } .contrib__more p:not(.actions), .contrib__more .actions, .contrib:is(:hover, :focus-within) .contrib__more :is(p, .actions) { translate: none; transition: opacity 150ms linear; } }
 #waymark .aside > * { grid-column: 2; }
 #waymark .aside__mark { grid-column: 1; grid-row: 1 / span 4; width: 3rem; height: 3rem; }
 @media (max-width: 40rem) { #waymark .aside { grid-template-columns: minmax(0, 1fr); } #waymark .aside > *, #waymark .aside__mark { grid-column: 1; grid-row: auto; } }

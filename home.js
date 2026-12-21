@@ -345,4 +345,34 @@
     });
     ['pause', 'ended', 'emptied', 'error'].forEach((type) => audio.addEventListener(type, stop));
   }
+
+  // Contribution pills step aside for the one that opens: any neighbour its card would cover glides out of the way.
+  const pills = [...document.querySelectorAll('.contrib')];
+  if (pills.length > 1) {
+    const GAP = 12;
+    const settle = () => pills.forEach((p) => { p.style.removeProperty('--push-x'); p.style.removeProperty('--push-y'); });
+    const open = (pill) => {
+      const card = pill.querySelector('.contrib__card').getBoundingClientRect(); // the clip leaves its layout box at full size
+      pill.style.setProperty('--card-w', `${card.width}px`);
+      pill.style.setProperty('--card-h', `${card.height}px`);
+      pills.forEach((other) => {
+        if (other === pill) return;
+        const px = parseFloat(other.style.getPropertyValue('--push-x')) || 0, py = parseFloat(other.style.getPropertyValue('--push-y')) || 0;
+        const r = other.getBoundingClientRect(), left = r.left - px, right = r.right - px, top = r.top - py, bottom = r.bottom - py;
+        const covered = left < card.right + GAP && right > card.left - GAP && top < card.bottom + GAP && bottom > card.top - GAP;
+        if (!covered) { other.style.removeProperty('--push-x'); other.style.removeProperty('--push-y'); return; }
+        const dx = (left + right) / 2 > (card.left + card.right) / 2 ? card.right + GAP - left : card.left - GAP - right;
+        const dy = card.bottom + GAP - top; // pills above the card's top are never covered: it opens downward
+        const sideways = Math.abs(dx) <= dy && left + dx >= 0 && right + dx <= document.documentElement.clientWidth;
+        other.style.setProperty('--push-x', sideways ? `${dx}px` : '0px');
+        other.style.setProperty('--push-y', sideways ? '0px' : `${dy}px`);
+      });
+    };
+    pills.forEach((pill) => {
+      pill.addEventListener('pointerenter', () => open(pill));
+      pill.addEventListener('focusin', () => open(pill));
+      pill.addEventListener('pointerleave', () => { if (!pill.contains(document.activeElement)) settle(); });
+      pill.addEventListener('focusout', (e) => { if (!pill.contains(e.relatedTarget) && !pill.matches(':hover')) settle(); });
+    });
+  }
 })();
