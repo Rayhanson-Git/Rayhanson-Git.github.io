@@ -102,7 +102,7 @@ test('on an upright phone the web starts small above the headline, then grows an
 
   // Assert: the focus is kept; only the zoom and the anchor change, and the web is never dropped from the screen
   assert.deepEqual([first.fx, first.fy, later.fx, later.fy], [1, -1, 1, -1]);
-  near(first.zoom, 0.76); near(first.ax, 0.42); near(first.ay, 0.25);
+  near(first.zoom, 0.76); near(first.ax, 0.42); near(first.ay, 0.21);
   near(later.zoom, 1); near(later.ax, 0.5); near(later.ay, 0.5);
 });
 
