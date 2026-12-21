@@ -19,7 +19,7 @@
 /* Short code in running text stays on one line, so a path or a checkbox never splits */
 :is(.case-copy p, .facts dd, .decision p, .wm-intro) code { white-space: nowrap; }
 /* The copy button sits in a strip above the first line instead of over it */
-.code pre { padding-top: calc(var(--space-xs) * 2 + 28px); padding-right: var(--space-md); }
+.code pre { padding-top: calc(var(--space-xs) * 2 + 32px); padding-right: var(--space-md); }
 @media (pointer: coarse) { .code pre { padding-top: calc(var(--space-xs) * 2 + 44px); } }
 /* A sentence meant to be pasted wraps at spaces instead of scrolling */
 pre.wm-wrap { white-space: pre-wrap; }

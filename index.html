@@ -25,11 +25,11 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=switzer@400,500&display=swap">
   <link rel="preload" as="style" href="tokens.css?v=20261116a">
   <link rel="preload" as="style" href="base.css?v=20261116a">
-  <link rel="stylesheet" href="home.css?v=20261220a">
+  <link rel="stylesheet" href="home.css?v=20261220b">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="scene.js?v=20261114x" defer></script>
+  <script src="scene.js?v=20261220b" defer></script>
   <script src="grip.js?v=20261118b" defer></script>
-  <script src="home.js?v=20261118d" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="home.js?v=20261220b" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script src="download.js?v=20261116a" defer></script>
   <script src="lift.js?v=20261114x" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://rayhanson.tech/#site", "url": "https://rayhanson.tech/", "name": "Harvey Rayhanson", "inLanguage": "en", "publisher": {"@id": "https://rayhanson.tech/#harvey"}}, {"@type": "ProfilePage", "@id": "https://rayhanson.tech/#profile", "url": "https://rayhanson.tech/", "name": "Harvey Rayhanson", "isPartOf": {"@id": "https://rayhanson.tech/#site"}, "mainEntity": {"@id": "https://rayhanson.tech/#harvey"}}, {"@type": "Person", "@id": "https://rayhanson.tech/#harvey", "name": "Harvey Rayhanson", "givenName": "Harvey", "familyName": "Rayhanson", "alternateName": "Harvey Chowdhury", "url": "https://rayhanson.tech/", "jobTitle": ["Media Artist", "Graphic Designer", "AI Engineer"], "knowsAbout": ["AI systems", "Model Context Protocol", "Product design", "Creative coding", "Sound design"], "sameAs": ["https://www.linkedin.com/in/rayhason/", "https://www.instagram.com/AlexRayhanson/", "https://x.com/AlexRayhanson", "https://github.com/Rayhanson-Git", "https://youtube.com/@RayBitsGaming"]}]}</script>
@@ -71,7 +71,7 @@
           <p class="lead" data-reveal style="--i:2">I like understanding how things work, then imagining what else they could do.</p>
           <ul class="does" data-reveal style="--i:3">
             <li><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg><span><b>AI systems</b> Enigma MCP, a shared memory for AI agents</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Product design and development</b> JimBro, GymLog, and LeaveBy</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Product design and development</b> JimBro, GymLog, LeaveBy, and Handoff</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg><span><b>Creative code and sound</b> Gesture, generative, and audio pieces</span></li>
           </ul>
           <div class="actions" data-reveal style="--i:4">
@@ -95,6 +95,8 @@
           <a class="web__node" href="#wasp-dodge" data-node="wasp" data-x="0.1" data-y="0.5" data-r="0.09"><span class="web__label">Wasp Dodge+</span></a>
           <a class="web__node" href="#waymark" data-node="waymark" data-x="-0.15" data-y="0.18" data-r="0.08" data-links="enigma"><span class="web__label">waymark</span></a>
           <a class="web__node" href="#morpheus" data-node="morpheus" data-x="0.06" data-y="-0.4" data-r="0.08" data-links="enigma"><span class="web__label">Morpheus</span></a>
+          <a class="web__node" href="#handoff" data-node="handoff" data-x="0.66" data-y="-0.88" data-r="0.1" data-links="leaveby"><span class="web__label">Handoff</span></a>
+          <a class="web__node" href="#the-abandoned-facility" data-node="facility" data-x="-0.16" data-y="0.76" data-r="0.09" data-links="wasp"><span class="web__label">The Abandoned Facility</span></a>
         </nav>
       </div>
     </section>
@@ -201,7 +203,7 @@
       </div>
     </section>
 
-    <section class="products" data-focus="jimbro gymlog leaveby" data-zoom="1.3" data-at="0.8,0.5">
+    <section class="products" data-focus="jimbro gymlog leaveby handoff" data-zoom="1.3" data-at="0.8,0.5">
       <div class="container">
         <div class="head plate" data-reveal>
           <h2>Designed around the moment</h2>
@@ -260,10 +262,30 @@
             <p class="links"><a href="https://leaveby.rayhanson.tech/leaveby" target="_blank" rel="noopener">Try LeaveBy<span class="visually-hidden"> (opens in a new tab)</span></a><a href="projects/leaveby/">View the LeaveBy case study</a><button class="text-link peek" type="button" data-peek>Quick look<span class="visually-hidden">, LeaveBy</span></button></p>
           </article>
         </div>
+
+        <div class="pair">
+          <article class="pair__item card" id="handoff" data-lift data-tilt data-reveal>
+            <a class="phones" href="projects/handoff/">
+              <img src="projects/handoff/media/home.webp" width="520" height="1125" alt="Handoff’s borrower home with the next pickup" loading="lazy">
+              <img src="projects/handoff/media/pickup.webp" width="520" height="1125" alt="Handoff’s pass for an approved camera loan, ready to pick up" loading="lazy">
+              <img src="projects/handoff/media/desk.webp" width="520" height="1125" alt="Handoff’s lending desk with its request and handoff queue" loading="lazy">
+            </a>
+            <h3>Handoff</h3>
+            <p class="hook">Ask before the trip<br>Know where the loan stands</p>
+            <p class="meta">Mobile app design and development, 2026</p>
+            <p>A phone app for borrowing campus equipment. A borrower asks before walking to the lab, the lender approves with a pickup time and place, and both see each step until the item is back.</p>
+            <ul class="tags"><li>Product design</li><li>Expo</li><li>React Native</li><li>Supabase</li></ul>
+            <div class="more" hidden>
+              <p>It began with seven interviews about how students borrow cameras, laptops and other gear from labs and clubs.</p>
+              <dl class="more__facts"><div><dt>Context</dt><dd>MTEC 3200, Project 2</dd></div><div><dt>Research</dt><dd>Seven interviews, then two rounds of testing</dd></div><div><dt>Built with</dt><dd>Expo, React Native, TypeScript, Supabase</dd></div><div><dt>Status</dt><dd>Version 1.3.0, runs in Expo Go</dd></div></dl>
+            </div>
+            <p class="links"><a href="projects/handoff/">View the Handoff case study</a><a href="https://github.com/Rayhanson-Git/project-2-MTEC-3200" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Handoff on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a><button class="text-link peek" type="button" data-peek>Quick look<span class="visually-hidden">, Handoff</span></button></p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="panel" data-focus="gesture theremin neon orbit wasp" data-zoom="1.15" data-at="0.8,0.5">
+    <section class="panel" data-focus="gesture theremin neon orbit wasp facility" data-zoom="1.15" data-at="0.8,0.5">
       <div class="container">
         <div class="panel__text panel__text--wide">
           <h2 data-reveal>Move your hands<br>Reshape the scene</h2>
@@ -340,6 +362,21 @@
                 </div>
                 <p class="links"><a href="https://wasp-dodge.rayhanson.tech/" target="_blank" rel="noopener">Try Wasp Dodge+<span class="visually-hidden"> (opens in a new tab)</span></a><a href="projects/wasp-dodge/">View the project<span class="visually-hidden">, Wasp Dodge+</span></a><button class="text-link peek" type="button" data-peek>Quick look<span class="visually-hidden">, Wasp Dodge+</span></button></p>
                 <p class="note">Best with a keyboard. On a phone or tablet, drag to fly the wasp.</p>
+              </div>
+            </li>
+            <li class="tile card" id="the-abandoned-facility" data-lift data-tilt data-reveal>
+              <a class="tile__art" href="projects/the-abandoned-facility/"><img src="projects/the-abandoned-facility/media/junction.webp" width="1440" height="900" alt="The Abandoned Facility: a passage at the station junction with three numbered choices and the map in the corner" loading="lazy"></a>
+              <div>
+                <h3>The Abandoned Facility</h3>
+                <p class="hook">A dead station on the air<br>One night to find out why</p>
+                <p class="meta">Interactive fiction, Twine, 2026</p>
+                <p>A choice-driven mystery on a flooded radio station, where your sister’s voice is coming from a place that went dark six years ago. Seven endings, eight puzzles, and the last ferry leaves at dawn.</p>
+                <div class="more" hidden>
+                  <p>What you find, who you trust and what you broadcast decide the ending. A radio, an evidence board and a station map that follows you sit on top of 76 passages, and every passage is checked by a script before the page is built.</p>
+                  <dl class="more__facts"><div><dt>Format</dt><dd>Story game in the browser</dd></div><div><dt>Built with</dt><dd>Twine, Chapbook 2.3.1, JavaScript</dd></div></dl>
+                </div>
+                <p class="links"><a href="https://rayhanson.tech/The-Abandoned-Facility/" target="_blank" rel="noopener">Play The Abandoned Facility<span class="visually-hidden"> (opens in a new tab)</span></a><a href="projects/the-abandoned-facility/">View the project<span class="visually-hidden">, The Abandoned Facility</span></a><button class="text-link peek" type="button" data-peek>Quick look<span class="visually-hidden">, The Abandoned Facility</span></button></p>
+                <p class="note">Plays on a computer or a phone. Headphones help.</p>
               </div>
             </li>
           </ul>
@@ -470,8 +507,8 @@
           <p class="lead" data-reveal style="--i:1">I don’t ship what I don’t understand. I design the architecture, get my hands dirty in the code, and take systems apart until I know exactly why they work, down to the data model and how they behave when something fails. AI speeds up the routine work. The parts that need real care, I write myself. Every call is mine, and nothing goes out until it meets my standard and passes the tests I wrote.</p>
           <dl class="facts card" data-tilt data-reveal style="--i:2">
             <div><dt>AI systems and agents</dt><dd>MCP servers, multi-agent setups across Claude Code, Codex, and OpenClaw, hybrid retrieval, knowledge graphs, and evaluation sets. Shown in Enigma MCP.</dd></div>
-            <div><dt>What my projects are built in</dt><dd>Rust for Enigma MCP. Swift with AppKit and SwiftUI for Stanza. TypeScript and React with Next.js for JimBro and LeaveBy. TypeScript for waymark. Python for Morpheus. Python for the Tesseract contribution. React, Three.js, and p5.js for the creative pieces.</dd></div>
-            <div><dt>Product design</dt><dd>Flows, wireframes, and interactive prototypes, through to live web apps that keep their data on your device. Shown in GymLog, LeaveBy, and JimBro.</dd></div>
+            <div><dt>What my projects are built in</dt><dd>Rust for Enigma MCP. Swift with AppKit and SwiftUI for Stanza. TypeScript and React with Next.js for JimBro and LeaveBy. Expo and React Native with Supabase for Handoff. TypeScript for waymark. Python for Morpheus. Python for the Tesseract contribution. React, Three.js, and p5.js for the creative pieces. Twine for The Abandoned Facility.</dd></div>
+            <div><dt>Product design</dt><dd>Flows, wireframes, and interactive prototypes, through to live web apps that keep their data on your device. Shown in GymLog, LeaveBy, JimBro, and Handoff.</dd></div>
             <div><dt>Creative code</dt><dd>Webcam gesture tracking, generative visuals, real-time shaders, and browser games. Shown in Gesture Particles, Virtual Theremin, and the living web behind this page.</dd></div>
             <div><dt>Media</dt><dd>Graphic design, sound design in Adobe Audition, photography, and video editing. Shown in Studio Apartment Evening and the Devil May Cry GMV.</dd></div>
             <div><dt>Quality</dt><dd>Automated tests, retrieval and speed measurements, builds on three operating systems, and checks for keyboard use and reduced motion.</dd></div>
@@ -512,11 +549,13 @@
           <li><a href="projects/jimbro/">JimBro</a></li>
           <li><a href="projects/gymlog/">GymLog</a></li>
           <li><a href="projects/leaveby/">LeaveBy</a></li>
+          <li><a href="projects/handoff/">Handoff</a></li>
           <li><a href="projects/gesture-particles/">Gesture Particles</a></li>
           <li><a href="projects/virtual-theremin/">Virtual Theremin</a></li>
           <li><a href="projects/neon-orbit/">Neon Orbit Arcade</a></li>
           <li><a href="projects/orbit-playground/">Orbit Playground</a></li>
           <li><a href="projects/wasp-dodge/">Wasp Dodge+</a></li>
+          <li><a href="projects/the-abandoned-facility/">The Abandoned Facility</a></li>
           <li><a href="projects/waymark/">waymark</a></li>
           <li><a href="projects/morpheus/">Morpheus</a></li>
         </ul>

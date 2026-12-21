@@ -107,10 +107,11 @@ pre { margin: var(--space-xs) 0 0; padding: var(--space-sm) var(--space-md); ove
 /* A command block with its copy button in the corner. The frame is added by script, with the button. */
 .code { position: relative; margin-top: var(--space-xs); }
 .code pre { margin: 0; padding-right: var(--space-3xl); }
-.copy-code { position: absolute; top: var(--space-xs); right: var(--space-xs); display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 28px; padding: 0 var(--space-xs); border: 1px solid color-mix(in oklab, var(--color-bone) 26%, transparent); border-radius: var(--space-xs); background: var(--color-paper-2); color: var(--color-ink-2); font: 500 var(--text-xs)/1 var(--font-body); cursor: pointer; transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
-.copy-code:hover { border-color: var(--color-ink-2); color: var(--color-ink); }
-.copy-code:active { color: var(--color-muted); }
-@media (pointer: coarse) { .copy-code { min-height: 44px; } }
+.copy-code { position: absolute; top: var(--space-xs); right: var(--space-xs); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid color-mix(in oklab, var(--color-bone) 26%, transparent); border-radius: var(--space-xs); background: var(--color-paper-2); color: var(--color-ink-2); cursor: pointer; transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.copy-code:hover, .copy-code.is-copied { border-color: var(--color-ink-2); color: var(--color-ink); }
+.copy-code__tip { position: absolute; right: 0; bottom: calc(100% + var(--space-2xs)); padding: var(--space-2xs) var(--space-xs); border: 1px solid color-mix(in oklab, var(--color-bone) 26%, transparent); border-radius: var(--space-xs); background: var(--color-paper-2); color: var(--color-ink); font: 500 var(--text-xs)/1 var(--font-body); white-space: nowrap; pointer-events: none; opacity: 0; translate: 0 4px; transition: opacity var(--dur-short) var(--ease-out), translate var(--dur-short) var(--ease-out); }
+.copy-code:hover .copy-code__tip, .copy-code:focus-visible .copy-code__tip, .copy-code.is-copied .copy-code__tip { opacity: 1; translate: none; }
+@media (pointer: coarse) { .copy-code { width: 44px; height: 44px; } }
 
 /* A table of measurements: the operation on the left, its numbers ranged right so they line up. */
 .bench { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }

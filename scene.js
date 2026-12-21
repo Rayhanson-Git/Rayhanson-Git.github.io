@@ -59,7 +59,7 @@
   if (typeof module === 'object' && module.exports) module.exports = { blendAt, centroid, project, mixCam, narrowCam, arriveOffset, strand };
   if (typeof document === 'undefined') return;
 
-  const MAX_NODES = 16, MAX_SEGS = 40;
+  const MAX_NODES = 18, MAX_SEGS = 40;
   const NARROW_DIM = 0.9; // behind a phone's full-width text the web is dimmed a touch, so the words stay readable
   const SAMPLE_FRAMES = 12, SLOW_FRAME_MS = 22, SLOW_SHARE = 8; // 8 of 12 frames over 22ms counts as slow
   const SAG = 0.07; // how far a strand's middle hangs, as a share of its length // on a phone the whole web sits small above the headline

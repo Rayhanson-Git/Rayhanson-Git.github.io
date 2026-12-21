@@ -152,7 +152,8 @@
     }
   });
 
-  // Every command block gets a copy button. It is added here, so without script there is no dead button.
+  // Every command block gets a copy button: just the icon, with a "Copy" tip on hover or focus that turns into "Copied".
+  // It is added here, so without script there is no dead button.
   const COPIED_FOR_MS = 2000;
   document.querySelectorAll('pre').forEach((pre) => {
     const frame = document.createElement('div'), button = document.createElement('button');
@@ -161,16 +162,23 @@
     pre.setAttribute('aria-label', 'Command');
     button.type = 'button';
     button.className = 'copy-code';
-    button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span>';
-    const label = button.querySelector('span');
+    button.setAttribute('aria-label', 'Copy command');
+    button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-code__tip" aria-hidden="true">Copy</span><span class="visually-hidden" aria-live="polite"></span>';
+    const tip = button.querySelector('.copy-code__tip'), said = button.querySelector('[aria-live]');
+    let timer;
     button.addEventListener('click', async () => {
+      let text = 'Copied';
       try {
         await navigator.clipboard.writeText(pre.textContent);
-        label.textContent = 'Copied';
       } catch {
-        label.textContent = 'Select the text to copy';
+        text = 'Select the text to copy';
       }
-      setTimeout(() => { label.textContent = 'Copy'; }, COPIED_FOR_MS);
+      tip.textContent = said.textContent = text;
+      button.classList.remove('is-copied');
+      void button.offsetWidth; // restart the bounce on a second click
+      button.classList.add('is-copied');
+      clearTimeout(timer);
+      timer = setTimeout(() => { button.classList.remove('is-copied'); tip.textContent = 'Copy'; said.textContent = ''; }, COPIED_FOR_MS);
     });
     pre.replaceWith(frame);
     frame.append(pre, button);

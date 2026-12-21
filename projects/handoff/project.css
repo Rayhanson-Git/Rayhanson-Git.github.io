@@ -1,0 +1,36 @@
+/* Handoff's own pieces. The shell comes from the shared case-study styles; the app's persimmon stays inside its pictures. */
+
+.project-meta dd { text-wrap: balance; }
+/* A heading's second line wraps into even halves, never one or two stranded words */
+.ho-balance { display: inline-block; text-wrap: balance; }
+.case-copy > * { min-width: 0; }
+.case-copy .facts { padding-inline: 0; }
+:is(.case-copy p, .facts dd, .decision p) code { white-space: nowrap; }
+/* The copy button sits in a strip above the first line instead of over it */
+.code pre { padding-top: calc(var(--space-xs) * 2 + 32px); padding-right: var(--space-md); }
+@media (pointer: coarse) { .code pre { padding-top: calc(var(--space-xs) * 2 + 44px); } }
+
+/* Four phone screens in a row on a wide screen, two by two on a phone */
+.ho-phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin: var(--space-lg) 0 var(--space-sm); }
+.ho-phones figure { margin: 0; min-width: 0; }
+.ho-phones img { display: block; width: 100%; height: auto; border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+.ho-phones figcaption { margin-top: var(--space-xs); }
+.ho-note { margin-bottom: var(--space-lg); color: var(--color-muted); font-size: var(--text-sm); }
+
+/* A walk-through: two columns of text on a wide screen, one on a phone */
+.ho-walk { display: block; columns: 2 22rem; column-gap: var(--gap-columns); }
+.ho-walk > * { margin: 0 0 var(--space-md); }
+.ho-walk > :last-child { margin-bottom: 0; }
+.ho-walk > :is(.lead, .flow-strip) { column-span: all; }
+.ho-walk > .flow-strip { margin-top: var(--space-sm); }
+.ho-walk > p:not([class]) { break-inside: avoid; }
+
+/* Six cards per grid here: a wider minimum keeps them in even rows of three, two or one */
+.decision-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(20rem, 30%)), 1fr)); }
+
+@media (min-width: 46.01rem) {
+  .ho-walk ~ .facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); }
+}
+@media (max-width: 46rem) {
+  .ho-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+}

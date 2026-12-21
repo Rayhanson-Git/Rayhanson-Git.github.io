@@ -378,7 +378,7 @@ html:not(.webgl) .panel__text { max-width: none; }
 
 /* A button's icon bobs just after the button lands. */
 @media (prefers-reduced-motion: no-preference) {
-  .btn:hover .icon, .social a:hover .icon:first-child, .copy-code:hover .icon { animation: bob 560ms var(--ease-out) 140ms both; }
+  .btn:hover .icon, .social a:hover .icon:first-child, .copy-code.is-copied .icon { animation: bob 560ms var(--ease-out) 140ms both; }
   .dock .icon.is-arriving { animation: bob 560ms var(--ease-out) both; } /* on a case study, before Work turns into the project */
   @keyframes bob { 0%, 100% { transform: none; } 30% { transform: translateY(-4px) rotate(-12deg); } 60% { transform: translateY(1px) rotate(5deg); } 80% { transform: translateY(-1px) rotate(-2deg); } }
 }

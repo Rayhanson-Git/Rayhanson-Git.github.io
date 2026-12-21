@@ -17,7 +17,7 @@
 /* Short code in running text stays on one line, so a path or a command never splits */
 :is(.case-copy p, .facts dd, .decision p, .mp-intro) code { white-space: nowrap; }
 /* The copy button sits in a strip above the first line instead of over it */
-.code pre { padding-top: calc(var(--space-xs) * 2 + 28px); padding-right: var(--space-md); }
+.code pre { padding-top: calc(var(--space-xs) * 2 + 32px); padding-right: var(--space-md); }
 @media (pointer: coarse) { .code pre { padding-top: calc(var(--space-xs) * 2 + 44px); } }
 
 /* The walk-through under a full-width picture: two columns of text on a wide screen, one on a phone */
