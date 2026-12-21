@@ -369,9 +369,11 @@
       });
     };
     pills.forEach((pill) => {
+      const held = () => pill.matches(':focus-visible, :has(:focus-visible)');
       pill.addEventListener('pointerenter', () => open(pill));
-      pill.addEventListener('focusin', () => open(pill));
-      pill.addEventListener('pointerleave', () => { if (!pill.contains(document.activeElement)) settle(); });
+      pill.addEventListener('focusin', () => { if (held()) open(pill); });
+      // Only keyboard focus holds a card open (held, above); a mouse click inside it doesn't, so leaving always folds it back.
+      pill.addEventListener('pointerleave', () => { if (!held()) settle(); });
       pill.addEventListener('focusout', (e) => { if (!pill.contains(e.relatedTarget) && !pill.matches(':hover')) settle(); });
     });
   }
