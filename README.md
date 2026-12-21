@@ -45,7 +45,7 @@ Harvey Rayhanson’s portfolio: AI systems, product design, creative code and so
 | **Morpheus** | A Hermes Agent plugin that re-reads recent conversations once a day and proposes the few facts worth keeping, each with the sentence it came from, and saves only the ones you approve. | [Case study](https://rayhanson.tech/projects/morpheus/) · [Repository](https://github.com/Rayhanson-Git/hermes-morpheus) |
 | **Tesseract MCP** (side contribution) | Two pull requests and three reports for Taimoor’s memory server for AI agents: atomic create-only writes and per-agent identity, macOS and Linux support merged as co-authored work, and three reports that led to fixes in the project. | [Summary](https://rayhanson.tech/projects/tesseract/) · [Pull request](https://github.com/DeepExtrema/tesseract/pull/21) |
 | **WallpaperMachine** (side contribution) | Three merged pull requests to an open-source macOS wallpaper app: the Steam Workshop download queue pauses when Steam limits sign-ins, and a test target builds on Xcode 26. | [Summary](https://rayhanson.tech/projects/wallpapermachine/) |
-| **Hermes Agent** (side contribution, open) | A pull request adding the Morpheus memory plugin to Hermes Agent’s plugin catalogue, pinned to a reviewed release. | [Summary](https://rayhanson.tech/projects/hermes-catalog/) |
+| **Hermes Agent** (side contribution, open) | A pull request adding the Morpheus memory plugin to Hermes Agent’s plugin catalogue, pinned to one commit (v0.1.2). | [Summary](https://rayhanson.tech/projects/hermes-catalog/) |
 
 ## The experience
 
