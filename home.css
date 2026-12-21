@@ -216,7 +216,19 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .plate { padding: var(--space-lg); border-radius: var(--radius-card); }
 
 /* Screens sit a little askew inside their card and pop forward when the card is pointed at, as on the earlier site. */
-.shot img, .tile__art img, .phones img { transition: transform var(--dur-long) var(--ease-out); }
+.shot img, .tile__art img, .phones img { transition: transform var(--dur-long) var(--ease-out), translate var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+/* The media on a card is a layer of its own. On hover it lifts off the surface with a deeper layered shadow and drifts
+   against the pointer (--px/--py, -0.5 to 0.5, from home.js), so the card reads in depth. */
+.card:is(:hover, :focus-within) .shot img { translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -14px - 3px); box-shadow: var(--e4); }
+.card:is(:hover, :focus-within) .shot--mark img { box-shadow: none; filter: drop-shadow(0 6px 8px oklch(var(--sh) / 0.35)) drop-shadow(0 16px 24px oklch(var(--sh) / 0.3)); }
+.card:is(:hover, :focus-within) .phones img { translate: calc(var(--px, 0) * -8px) calc(var(--py, 0) * -8px); }
+.card:is(:hover, :focus-within) .phones img:nth-child(2) { translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -16px); } /* the middle phone sits nearest */
+.tile__art { margin: var(--space-xs); border-radius: calc(var(--radius-card) - var(--space-xs)); box-shadow: var(--e1); transition: translate var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+.card:is(:hover, :focus-within) .tile__art { translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -10px - 4px); box-shadow: var(--e3); }
+.lift__media .tile__art { margin: 0; }
+.aside__mark { box-sizing: border-box; padding: 0.55rem; border: 1px solid color-mix(in oklab, var(--color-muted) 30%, transparent); border-radius: 0.85rem; background: linear-gradient(150deg, var(--color-paper-3), var(--color-paper-2) 70%); box-shadow: var(--e1); transition: transform var(--dur-spring) var(--ease-spring), translate var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+.card:is(:hover, :focus-within) .aside__mark { transform: translateY(-4px) rotate(-5deg) scale(1.06); translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -10px); box-shadow: var(--e3); } /* the icon is a small card of its own */
+@media (prefers-reduced-motion: reduce) { .card .shot img, .card .phones img, .card .tile__art, .card .aside__mark { translate: none !important; } .card:is(:hover, :focus-within) .aside__mark { transform: none; } }
 .shot img { transform: rotate(-2.5deg); border-radius: var(--space-xs); box-shadow: var(--e2); }
 .card:hover .shot img, .card:focus-within .shot img { transform: scale(1.08) translate(-1%, -2%); }
 .tile__art img { transform: scale(1.02); }
@@ -288,7 +300,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 @media (max-width: 40rem) { .contrib, .contribs:has(> :nth-child(5)) .contrib, .contribs:has(> :nth-child(7)) .contrib { --pill-w: 100%; width: 100%; } .contrib:nth-child(n) { --zig: 0px; margin-inline-start: 0; } .contribs { row-gap: var(--space-sm); } .contrib__card, .contrib:nth-child(even) .contrib__card { inset: 0 auto auto 0; width: 100%; } .contrib:nth-child(even) .contrib__head { margin-inline-start: 0; } .contrib__head { width: 100%; } } /* phones: one pill per row, opening downward */
 @media (prefers-reduced-motion: reduce) { .contrib, .contribs:has(.contrib:is(:hover, :focus-visible, :has(:focus-visible))) .contrib, .contrib__card, .contrib:is(:hover, :focus-visible, :has(:focus-visible)) .contrib__card { transition: none; } .contrib__more p:not(.actions), .contrib__more .actions, .contrib:is(:hover, :focus-visible, :has(:focus-visible)) .contrib__more :is(p, .actions) { translate: none; transition: opacity 150ms linear; } }
 #waymark .aside > * { grid-column: 2; }
-#waymark .aside__mark { grid-column: 1; grid-row: 1 / span 4; width: 3rem; height: 3rem; }
+#waymark .aside__mark { grid-column: 1; grid-row: 1 / span 4; width: 3.5rem; height: 3.5rem; }
 @media (max-width: 40rem) { #waymark .aside { grid-template-columns: minmax(0, 1fr); } #waymark .aside > *, #waymark .aside__mark { grid-column: 1; grid-row: auto; } }
 html:not(.webgl) .panel__text { max-width: none; }
 
@@ -334,7 +346,11 @@ html:not(.webgl) .panel__text { max-width: none; }
 .pair__item > :first-child { grid-row: 1 / span 6; }
 .pair__item > .card-actions { grid-column: 1 / -1; margin-top: var(--space-xs); } /* the buttons run along the card's foot, not squeezed into the text column */
 .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); align-self: center; }
-.phones img { border-radius: calc(var(--radius-card) - var(--space-xs)); }
+.phones img { border-radius: calc(var(--radius-card) - var(--space-xs)); box-shadow: var(--e2); }
+.card:is(:hover, :focus-within) .phones img { box-shadow: var(--e3); }
+.card:is(:hover, :focus-within) .phones img:nth-child(2) { box-shadow: var(--e4); }
+/* Screens and logos float on the card itself, each with its own shadow, instead of sitting on the slot's stand-in panel. */
+.shot[data-slot] { overflow: visible; background: none; }
 
 .tiles { display: grid; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
 .tile__art { position: relative; display: block; overflow: hidden; background: var(--color-night); }

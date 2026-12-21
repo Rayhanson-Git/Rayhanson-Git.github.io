@@ -130,7 +130,10 @@
       card.classList.add('is-lit');
       card.style.setProperty('--mx', `${x * 100}%`);
       card.style.setProperty('--my', `${y * 100}%`);
-      if (!tilts || calm.matches) return;
+      if (calm.matches) return;
+      card.style.setProperty('--px', (x - 0.5).toFixed(3)); // media layers drift against the pointer
+      card.style.setProperty('--py', (y - 0.5).toFixed(3));
+      if (!tilts) return;
       // Large cards lean less, so their far edge does not swing.
       const lean = TILT_DEGREES * Math.min(1, 420 / box.width);
       card.style.setProperty('--rx', `${(0.5 - y) * lean}deg`);
@@ -138,7 +141,7 @@
     });
     card.addEventListener('pointerleave', () => {
       card.classList.remove('is-lit');
-      ['--rx', '--ry'].forEach((name) => card.style.removeProperty(name));
+      ['--rx', '--ry', '--px', '--py'].forEach((name) => card.style.removeProperty(name));
     });
   });
 
