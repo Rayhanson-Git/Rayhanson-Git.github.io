@@ -65,7 +65,7 @@ dialog::backdrop { background: color-mix(in oklab, var(--color-night) 82%, trans
 /* The way out: one tile with the action, then the neighbouring projects */
 .prototype-cta { padding: var(--space-xl); }
 .prototype-cta > p:not([class]) { color: var(--color-ink-2); }
-.creative-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-lg); }
+.creative-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm) var(--space-lg); align-items: center; }
 
 @media (max-width: 60rem) {
   .case-section { grid-template-columns: minmax(0, 1fr); }
