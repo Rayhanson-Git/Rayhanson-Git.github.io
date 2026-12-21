@@ -34,14 +34,18 @@ Harvey Rayhanson’s portfolio: AI systems, product design, creative code and so
 | **Studio Apartment Evening** | A 3:06 audio story built from 11 self-recorded sounds in Adobe Audition. | [Project and audio](https://rayhanson.tech/projects/studio-apartment-evening/) |
 | **Devil May Cry GMV** | A 3:50 game music video (GMV) across three Devil May Cry games, cut in DaVinci Resolve with matched live action. | [Project and video](https://rayhanson.tech/projects/devil-may-cry-music-video/) |
 | **LeaveBy** | A workout transition planner that calculates when to stop, get ready, and leave for the next commitment. | [Project](https://rayhanson.tech/projects/leaveby/) · [Live app](https://leaveby.rayhanson.tech/leaveby) |
+| **Handoff** | A phone app for borrowing campus equipment: ask before the trip, get a pickup time and place, and see each step until the item is back. Built in Expo and React Native with Supabase. | [Case study](https://rayhanson.tech/projects/handoff/) · [Repository](https://github.com/Rayhanson-Git/project-2-MTEC-3200) |
 | **Neon Orbit Arcade** | A glowing particle playground where the cursor becomes an orb, clicks open portals that pull or push, and a single key shifts the scene from calm to chaos or into Nebula. | [Project](https://rayhanson.tech/projects/neon-orbit/) · [Live experience](https://neon-orbit.rayhanson.tech/) |
 | **Orbit Playground** | An interactive canvas of orbiting dots. Build new centers of motion, change the palette, and find a rhythm somewhere between stillness and speed. | [Project](https://rayhanson.tech/projects/orbit-playground/) · [Live experience](https://orbit-playground.rayhanson.tech/) |
 | **Gesture Particles** | A browser particle system you shape with your hands. Webcam hand tracking scales, turns, recolors, and pushes up to 100,000 glowing particles. | [Project](https://rayhanson.tech/projects/gesture-particles/) · [Live experience](https://gesture-particles.rayhanson.tech/) |
 | **Virtual Theremin** | A webcam instrument that maps hand movement to vocals, bass, and finger-tap drums. Loop a bar, change the key and voice, and record your take. | [Project](https://rayhanson.tech/projects/virtual-theremin/) · [Live experience](https://virtual-theremin.rayhanson.tech/) |
 | **Wasp Dodge+** | A survival game built around a simple challenge: guide a wasp through moving circles and stay in play for as long as possible. | [Project](https://rayhanson.tech/projects/wasp-dodge/) · [Live experience](https://wasp-dodge.rayhanson.tech/) |
+| **The Abandoned Facility** | A choice-driven Twine mystery on a flooded radio station, with eight puzzles and seven endings. | [Project](https://rayhanson.tech/projects/the-abandoned-facility/) · [Play it](https://rayhanson.tech/The-Abandoned-Facility/) · [Repository](https://github.com/Rayhanson-Git/The-Abandoned-Facility) |
 | **waymark** | A Claude Code mod that shows a project’s progress in one line above the prompt, counted from local tickets or a checklist, and asks Claude to keep the plan current. | [Case study](https://rayhanson.tech/projects/waymark/) · [Repository](https://github.com/Rayhanson-Git/waymark) |
 | **Morpheus** | A Hermes Agent plugin that re-reads recent conversations once a day and proposes the few facts worth keeping, each with the sentence it came from, and saves only the ones you approve. | [Case study](https://rayhanson.tech/projects/morpheus/) · [Repository](https://github.com/Rayhanson-Git/hermes-morpheus) |
-| **Tesseract MCP** (side contribution) | One merged pull request to Taimoor’s memory server for AI agents: atomic create-only writes and per-agent identity. | [Summary](https://rayhanson.tech/projects/tesseract/) · [Pull request](https://github.com/DeepExtrema/tesseract/pull/21) |
+| **Tesseract MCP** (side contribution) | Two pull requests and three reports for Taimoor’s memory server for AI agents: atomic create-only writes and per-agent identity, macOS and Linux support merged as co-authored work, and three reports that led to fixes in the project. | [Summary](https://rayhanson.tech/projects/tesseract/) · [Pull request](https://github.com/DeepExtrema/tesseract/pull/21) |
+| **WallpaperMachine** (side contribution) | Three merged pull requests to an open-source macOS wallpaper app: the Steam Workshop download queue pauses when Steam limits sign-ins, and a test target builds on Xcode 26. | [Summary](https://rayhanson.tech/projects/wallpapermachine/) |
+| **Hermes Agent** (side contribution, open) | A pull request adding the Morpheus memory plugin to Hermes Agent’s plugin catalogue, pinned to one commit (v0.1.2). | [Summary](https://rayhanson.tech/projects/hermes-catalog/) |
 
 ## The experience
 
@@ -88,12 +92,16 @@ Open [localhost:8080](http://localhost:8080). You can also open `index.html` dir
 | `projects/stanza/` | Stanza case study, with the style frames and build steps |
 | `projects/waymark/` | waymark case study, with how it works and install steps |
 | `projects/morpheus/` | Morpheus case study, with how a fact is found and install steps |
-| `projects/tesseract/` | A short page on one contribution to another author’s project |
+| `projects/tesseract/` | A short page on two pull requests and three reports for another author’s project |
+| `projects/hermes-catalog/` | A short page on an open pull request to another project |
+| `projects/wallpapermachine/` | A short page on a bug report and three fixes for another project |
 | `projects/jimbro/` | Unified gym companion case study, inspiration, project origins and working-app previews |
 | `projects/gymlog/` | Case study and working prototype |
 | `projects/studio-apartment-evening/` | Audio story, process, recordings, and session screenshot |
 | `projects/devil-may-cry-music-video/` | Music video, process, matched shots, and Resolve screenshots |
 | `projects/leaveby/` | App overview, previews, and live-app link |
+| `projects/handoff/` | Handoff case study: research, screens, how a loan is checked, testing and run steps |
+| `projects/the-abandoned-facility/` | The Abandoned Facility: the story, screens, what is in the game and how it is built |
 | `projects/neon-orbit/`, `projects/orbit-playground/`, `projects/gesture-particles/`, `projects/virtual-theremin/`, `projects/wasp-dodge/` | Creative coding, gesture, sound, and game project pages |
 | `assets/` | Logo kit, project artwork, README artwork, and favicon |
 | `style.css`, `refinements.css`, `script.js`, `navigation.css`, `navigation.js`, `brand.css`, `creative-projects.css` | The earlier design, kept but no longer loaded by any page |

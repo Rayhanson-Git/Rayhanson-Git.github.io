@@ -21,7 +21,7 @@ h1 em, h2 em { font-style: normal; }
 .case-subtitle { color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.45; }
 .project-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin: var(--space-lg) 0 0; }
 .project-meta dt { color: var(--color-muted); font-size: var(--text-sm); }
-.project-meta dd { margin: 0; overflow-wrap: anywhere; }
+.project-meta dd { margin: 0; overflow-wrap: anywhere; text-wrap: pretty; }
 .project-alias { display: block; color: var(--color-muted); font-size: var(--text-sm); }
 
 /* A section: its heading on the ground, its story in a tile beside it */
@@ -58,14 +58,14 @@ details p { padding-bottom: var(--space-sm); color: var(--color-ink-2); }
 .js .screen-zoom { cursor: zoom-in; }
 .screen-zoom img { width: 100%; }
 .screen-showcase figcaption span { margin-right: var(--space-xs); color: var(--color-muted); font-variant-numeric: tabular-nums; }
-dialog { max-width: min(92vw, 26rem); padding: var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); }
+dialog { max-width: min(92vw, 26rem); padding: var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); box-shadow: var(--rim), var(--e4); }
 dialog::backdrop { background: color-mix(in oklab, var(--color-night) 82%, transparent); }
 #dialog-image { width: auto; max-height: 72dvh; margin: var(--space-sm) auto; }
 
 /* The way out: one tile with the action, then the neighbouring projects */
 .prototype-cta { padding: var(--space-xl); }
 .prototype-cta > p:not([class]) { color: var(--color-ink-2); }
-.creative-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-lg); }
+.creative-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm) var(--space-lg); align-items: center; }
 
 @media (max-width: 60rem) {
   .case-section { grid-template-columns: minmax(0, 1fr); }
@@ -107,10 +107,17 @@ pre { margin: var(--space-xs) 0 0; padding: var(--space-sm) var(--space-md); ove
 /* A command block with its copy button in the corner. The frame is added by script, with the button. */
 .code { position: relative; margin-top: var(--space-xs); }
 .code pre { margin: 0; padding-right: var(--space-3xl); }
-.copy-code { position: absolute; top: var(--space-xs); right: var(--space-xs); display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 28px; padding: 0 var(--space-xs); border: 1px solid color-mix(in oklab, var(--color-bone) 26%, transparent); border-radius: var(--space-xs); background: var(--color-paper-2); color: var(--color-ink-2); font: 500 var(--text-xs)/1 var(--font-body); cursor: pointer; transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
-.copy-code:hover { border-color: var(--color-ink-2); color: var(--color-ink); }
-.copy-code:active { color: var(--color-muted); }
-@media (pointer: coarse) { .copy-code { min-height: 44px; } }
+.copy-code { position: absolute; top: var(--space-xs); right: var(--space-xs); display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 0 7px; border: 1px solid color-mix(in oklab, var(--color-bone) 26%, transparent); border-radius: var(--space-xs); background: var(--color-paper-2); color: var(--color-ink-2); font: 500 var(--text-xs)/1 var(--font-body); box-shadow: var(--e0); cursor: pointer; transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.copy-code:hover, .copy-code.is-copied { border-color: var(--color-ink-2); color: var(--color-ink); }
+/* The track cannot open wider than its word, so the spring's overshoot lives in a short stretch from the pinned right edge. */
+@media (hover: hover) { .copy-code { transform-origin: 100% 50%; } .copy-code:hover { animation: copy-stretch 560ms var(--ease-out); } }
+@keyframes copy-stretch { 40% { scale: 1.07 1; } 65% { scale: 0.97 1; } 85% { scale: 1.01 1; } }
+/* The word sits left of the icon and the button is pinned at its right edge, so it grows to the left. */
+.copy-code__label { display: grid; grid-template-columns: 0fr; opacity: 0; transition: grid-template-columns var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out), margin var(--dur-short) var(--ease-out); }
+.copy-code__label > span { min-width: 0; overflow: hidden; white-space: nowrap; }
+.copy-code:hover .copy-code__label, .copy-code:focus-visible .copy-code__label, .copy-code.is-copied .copy-code__label { grid-template-columns: 1fr; opacity: 1; margin-inline-end: var(--space-2xs); transition: grid-template-columns var(--dur-spring) var(--ease-spring), opacity var(--dur-short) var(--ease-out), margin var(--dur-spring) var(--ease-spring); } /* opens on a spring, closes plainly and faster */
+@media (pointer: coarse) { .copy-code { min-width: 44px; height: 44px; padding-inline: 13px; } }
+@media (prefers-reduced-motion: reduce) { .copy-code:hover { animation: none; } .copy-code__label, .copy-code:hover .copy-code__label, .copy-code:focus-visible .copy-code__label, .copy-code.is-copied .copy-code__label { transition: opacity var(--dur-short) linear !important; } } /* beats base.css's 0.01ms kill: the fade stays */
 
 /* A table of measurements: the operation on the left, its numbers ranged right so they line up. */
 .bench { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }

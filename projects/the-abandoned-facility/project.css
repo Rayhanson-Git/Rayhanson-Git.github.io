@@ -1,0 +1,37 @@
+/* The Abandoned Facility's own pieces. The shell comes from the shared case-study styles; the game's orange stays inside its pictures. */
+
+.project-meta dd { text-wrap: balance; }
+/* A heading's second line wraps into even halves, never one or two stranded words */
+.af-balance { display: inline-block; text-wrap: balance; }
+.case-copy > * { min-width: 0; }
+.case-copy .facts { padding-inline: 0; }
+:is(.case-copy p, .facts dd, .decision p) code { white-space: nowrap; }
+/* The copy button sits in a strip above the first line instead of over it */
+.code pre { padding-top: calc(var(--space-xs) * 2 + 32px); padding-right: var(--space-md); }
+@media (pointer: coarse) { .code pre { padding-top: calc(var(--space-xs) * 2 + 44px); } }
+
+/* Screens: a wide passage, then the puzzle beside the phone view */
+.af-shots { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 2fr); gap: var(--space-lg); margin-top: var(--space-lg); }
+.af-shots figure { margin: 0; min-width: 0; }
+.af-shots figure:first-child { grid-column: 1 / -1; }
+.af-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+.af-shots figcaption { margin-top: var(--space-xs); }
+
+/* A walk-through: two columns of text on a wide screen, one on a phone */
+.af-walk { display: block; columns: 2 22rem; column-gap: var(--gap-columns); }
+.af-walk > * { margin: 0 0 var(--space-md); }
+.af-walk > :last-child { margin-bottom: 0; }
+.af-walk > :is(.lead, .flow-strip) { column-span: all; }
+.af-walk > .flow-strip { margin-top: var(--space-sm); }
+.af-walk > p:not([class]) { break-inside: avoid; }
+
+/* Six cards per grid here: a wider minimum keeps them in even rows of three, two or one */
+.decision-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(20rem, 30%)), 1fr)); }
+
+@media (min-width: 46.01rem) {
+  .af-walk ~ .facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); }
+}
+@media (max-width: 46rem) {
+  .af-shots { grid-template-columns: minmax(0, 1fr); }
+  .af-shots figure:last-child { width: min(100%, 16rem); }
+}

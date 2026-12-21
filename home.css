@@ -9,7 +9,7 @@
 /* Hallmark · waive 29 · a teal bloom and a crimson one, and a clear blurred bar at the foot · the owner asked for a hint of crimson and an almost transparent floating bar */
 /* Hallmark · dropped showcase-track, script.js, navigation.js · the auto-rotating carousel and side rail they drove give way to the web and a floating bar; every project keeps its entry and links */
 /* Hallmark · dropped plan-form.png, jimbro-brand.svg · LeaveBy shows its result screen once, large; the JimBro capture already carries the wordmark and Jim */
-@import url("./tokens.css?v=20261116a");
+@import url("./tokens.css?v=20261221r");
 @import url("./base.css?v=20261116a");
 
 /* The bottom padding keeps a link reached with the keyboard clear of the floating bar. */
@@ -30,8 +30,9 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .card, .plate, .web__label {
   border: 1px solid color-mix(in oklab, var(--color-muted) 30%, transparent);
   background: linear-gradient(150deg, var(--color-paper-3), var(--color-paper-2) 70%);
-  box-shadow: 0 var(--space-lg) var(--space-2xl) color-mix(in oklab, var(--color-night) 60%, transparent);
+  box-shadow: var(--e-card); /* black layers: the tinted --e1 vanished on the navy ground */
 }
+.web__label { box-shadow: var(--e0); }
 
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
 .skip:focus-visible { top: var(--space-md); }
@@ -59,10 +60,12 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .icon { flex: none; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* The bar floats at the foot of the screen: a thin, clear capsule with white icons. The section you are in shows its name. */
-.dock { position: fixed; left: 50%; bottom: var(--space-md); z-index: var(--z-sticky-nav); display: flex; align-items: center; gap: var(--space-3xs); padding: var(--space-3xs); overflow: hidden; border: 1px solid color-mix(in oklab, var(--color-bone) 22%, transparent); border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-night) 26%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); translate: -50% 0; }
+.dock { position: fixed; left: 50%; bottom: var(--space-md); z-index: var(--z-sticky-nav); display: flex; align-items: center; gap: var(--space-3xs); padding: var(--space-3xs); overflow: hidden; border: 1px solid color-mix(in oklab, var(--color-bone) 22%, transparent); border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-night) 26%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--rim), var(--e3); translate: -50% 0; }
 .dock::after { content: ""; position: absolute; inset: auto var(--space-md) 0; height: 1px; background: color-mix(in oklab, var(--color-bone) 70%, transparent); transform: scaleX(0); transform-origin: left; }
 /* Each item is 32px tall; its tap area reaches past it so it is still easy to hit. */
 .dock a { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-width: 36px; min-height: 32px; padding: 0 var(--space-xs); border-radius: var(--radius-pill); color: var(--color-ink-2); font: 500 var(--text-sm)/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.dock { transition: background-color var(--dur-short) var(--ease-out); }
+.dock.is-on-light { background-color: color-mix(in oklab, var(--color-night) 78%, transparent); } /* over a light picture (data-light, home.js) the clear capsule darkens so its labels keep 4.5:1 */
 .dock a:focus-visible { outline-offset: -2px; } /* inside the capsule, which clips anything outside it */
 .dock a::before { content: ""; position: absolute; inset: calc(-1 * var(--space-xs)) calc(-1 * var(--space-3xs)); }
 .dock a span { display: none; }
@@ -123,13 +126,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .peek { display: none; } /* it needs lift.js, so without script it is not offered */
 .js .peek { display: block; position: absolute; right: var(--space-sm); bottom: var(--space-sm); z-index: var(--z-raised); padding: 0 var(--space-sm); border: 0; border-radius: var(--radius-pill); background: var(--color-night); font: inherit; cursor: pointer; opacity: 0; pointer-events: none; }
 .js .peek:focus-visible { opacity: 1; pointer-events: auto; }
-.links:has(.peek) { position: relative; } /* so a "Quick look" in a row of links appears in that row */
+.links:has(.peek), .actions:has(.peek) { position: relative; } /* so a "Quick look" in a row of links appears in that row */
 .more { display: grid; gap: var(--space-sm); }
 .more__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-lg); margin: 0; }
 .more__facts dt { color: var(--color-muted); }
-.more__facts dd { margin: 0; }
+.more__facts dd { margin: 0; text-wrap: pretty; }
 .lift { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: var(--space-lg); background: color-mix(in oklab, var(--color-night) 76%, transparent); }
-.lift__card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); width: min(58rem, 100%); max-height: calc(100dvh - 2 * var(--space-lg)); overflow: auto; overscroll-behavior: contain; transform-origin: 0 0; cursor: auto; }
+.lift__card { box-shadow: var(--e4); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); width: min(58rem, 100%); max-height: calc(100dvh - 2 * var(--space-lg)); overflow: auto; overscroll-behavior: contain; transform-origin: 0 0; cursor: auto; }
 .lift__media { position: relative; display: grid; place-items: center; padding: var(--space-lg); background: color-mix(in oklab, var(--color-night) 45%, transparent); }
 .lift__media > * { width: 100%; }
 .lift__media .tile__art { align-self: stretch; min-height: 18rem; border-radius: calc(var(--radius-card) - var(--space-xs)); }
@@ -140,6 +143,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .lift__close:hover { border-color: var(--color-ink-2); color: var(--color-ink); }
 .lift__close:active { color: var(--color-muted); }
 @media (pointer: coarse) { .lift__close { width: 44px; height: 44px; } }
+@media (max-width: 46rem) { .lift__media { padding-top: calc(var(--space-xs) + 44px + var(--space-xs)); } } /* the close button sits on the panel, clear of the pictures */
 
 /* Pause and play: a ghost circle in the corner that opens to say what it does when you point at it. */
 .motion { position: fixed; right: var(--space-md); bottom: var(--space-md); z-index: var(--z-sticky); display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid color-mix(in oklab, var(--color-muted) 32%, transparent); border-radius: 50%; background: color-mix(in oklab, var(--color-night) 22%, transparent); color: var(--color-ink-2); font: 500 var(--text-sm)/1 var(--font-body); cursor: pointer; opacity: 0.65; transition: opacity var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
@@ -154,23 +158,43 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .motion:hover .motion__label, .motion:focus-visible .motion__label { opacity: 1; clip-path: inset(0 round var(--radius-pill)); }
 
 /* Buttons are flat: cream for the main action, a thin outline for the other. No shine and no colour. */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-lg); border: 1px solid var(--color-ink); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); font: 500 var(--text-sm)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), translate var(--dur-long) var(--ease-hop); }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-lg); border: 1px solid var(--color-ink); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); font: 500 var(--text-sm)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; box-shadow: var(--e-btn); transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), translate var(--dur-long) var(--ease-hop); }
 .btn:hover { border-color: var(--color-ink-2); background: var(--color-ink-2); }
 /* Pointed at with a mouse, a button hops and settles a little higher. While it is up, a strip under it covers the
    place it left, so the pointer stays on it and it cannot flicker. */
 .btn::after { content: ""; position: absolute; inset: 0; }
+.btn::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: var(--e-btn-lift); opacity: 0; pointer-events: none; transition: opacity var(--dur-long) var(--ease-out); } /* the deeper shadow fades in instead of being animated; an outer shadow never paints over the button */
 @media (hover: hover) {
   .btn:hover { translate: 0 -3px; }
+  .btn:hover::before { opacity: 1; }
   .btn:hover::after { inset: 0 0 calc(-1 * var(--space-xs)); }
 }
 .btn .icon { transform-origin: 50% 85%; }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; translate: none; }
+/* A GitHub link looks like a GitHub button: its dark grey, its 6px corners, its mark. */
+.btn.btn--github { min-height: 32px; gap: 8px; padding: 0 12px; border-color: var(--color-gh-line); border-radius: 6px; background: var(--color-gh); color: var(--color-gh-ink); font: 500 14px/20px var(--font-gh); box-shadow: var(--e-btn); }
+.btn.btn--github:hover { border-color: var(--color-gh-line); background: var(--color-gh-hover); }
+.btn--github .icon { width: 16px; height: 16px; }
+@media (pointer: coarse) { .btn.btn--github { min-height: 44px; } } /* GitHub's 32px is a mouse size; a finger needs 44 */
+.card-actions { gap: var(--space-xs); margin-block: var(--space-2xs); }
+.card-actions .btn, .contrib .btn, .btn--sm { max-width: 100%; white-space: nowrap; }
+@media (pointer: fine) { .card-actions .btn:not(.btn--play), .contrib .btn, .btn--sm { min-height: 32px; padding-inline: 10px; font-size: 0.75rem; gap: 6px; } } /* GitHub's small-button scale */
+.actions.card-actions, .actions:has(.btn--sm) { gap: var(--space-xs); }
+@media (pointer: fine) { .card-actions .btn--github, .contrib .btn--github, .btn--sm.btn--github { font-size: 0.75rem; } } /* GitHub's own small size, not its 14px default */
+.lift__text .actions:has(.btn--sm) { display: grid; grid-template-columns: repeat(2, max-content); } /* too narrow for three: the main button above, the two small ones side by side */
+.lift__text .actions:has(.btn--sm) > .btn:not(.btn--sm) { grid-column: 1 / -1; justify-self: start; }
+/* A game's Play button takes the game's own colour, with the icon in a dark well like the game's "New game" key. */
+.btn--play { gap: var(--space-sm); padding: 0 var(--space-lg) 0 var(--space-2xs); border-color: var(--color-game); background: var(--color-game); color: var(--color-accent-ink); font-weight: 600; box-shadow: var(--e-btn); }
+.btn--play:hover { border-color: var(--color-game-2); background: var(--color-game-2); }
+.btn--play .icon { box-sizing: content-box; width: 0.875rem; height: 0.875rem; padding: 0.625rem; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-night) 20%, transparent); fill: currentColor; }
+.btn--play { justify-self: start; width: fit-content; }
+#the-abandoned-facility .tile__art img { object-position: 50% 62%; } /* on a phone's wide frame, keep the lit door and the pier */
 .btn--quiet { border-color: color-mix(in oklab, var(--color-ink) 45%, transparent); background: transparent; color: var(--color-ink); }
 .btn--quiet:hover { border-color: var(--color-ink); background: color-mix(in oklab, var(--color-ink) 10%, transparent); }
 .web__node:hover .web__label, .web__node:focus-visible .web__label { border-color: var(--color-ink); background: var(--color-paper-3); }
-.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
 
 .links { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
 .links a, .text-link, .back-link { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; color: var(--color-ink-2); text-decoration: underline; text-decoration-color: var(--color-signal); text-decoration-thickness: 2px; text-underline-offset: 0.3em; transition: color var(--dur-short) var(--ease-out); }
@@ -178,7 +202,10 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .links a:active, .text-link:active, .back-link:active { color: var(--color-muted); }
 .links .icon, .text-link .icon, .back-link .icon { transition: transform var(--dur-long) var(--ease-hop); }
 .links a:hover .icon, .text-link:hover .icon { transform: translate(2px, -2px); }
-.back-link:hover .icon { transform: translateX(-3px); }
+.btn--back:hover .icon { transform: translateX(-3px); } /* the arrow leans the way it goes */
+.btn--next:hover .icon { transform: translateX(3px); }
+.btn--up:hover .icon { transform: translateY(-3px); }
+.btn--down:hover .icon { transform: translateY(3px); }
 
 .meta { color: var(--color-muted); font-size: var(--text-sm); }
 .note { color: var(--color-ink-2); font-size: var(--text-sm); }
@@ -188,14 +215,40 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 
 /* Cards tilt toward the pointer and light up under it */
 .card { position: relative; overflow: hidden; border-radius: var(--radius-card); transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
-.card::before { content: ""; position: absolute; inset: 0; z-index: var(--z-base); pointer-events: none; opacity: 0; background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--color-ice) 26%, transparent), transparent 70%); transition: opacity var(--dur-short) var(--ease-out); }
-.card.is-lit { border-color: color-mix(in oklab, var(--color-ice) 70%, transparent); }
-.card.is-lit::before { opacity: 1; }
+/* Pointer light, layered by role like the shadows: a soft wash in two radii (core and halo, x3, eased stops) and a rim
+   that catches the edge near the pointer only. The wash peak (~7.6%) keeps small ice text at 4.5:1 at the card's lightest corner. */
+.card::before { content: ""; position: absolute; inset: 0; z-index: var(--z-base); pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(110px circle at var(--mx, 50%) var(--my, 0%), oklch(var(--lt) / 0.045), oklch(var(--lt) / 0.036) 25%, oklch(var(--lt) / 0.019) 50%, oklch(var(--lt) / 0.006) 75%, oklch(var(--lt) / 0.0016) 88%, oklch(var(--lt) / 0)),
+    radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), oklch(var(--lt) / 0.033), oklch(var(--lt) / 0.026) 25%, oklch(var(--lt) / 0.014) 50%, oklch(var(--lt) / 0.004) 75%, oklch(var(--lt) / 0.0012) 88%, oklch(var(--lt) / 0));
+  transition: opacity var(--dur-long) var(--ease-out); }
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  .card::after { content: ""; position: absolute; inset: 0; z-index: var(--z-base); pointer-events: none; opacity: 0; padding: var(--rule-hair); border-radius: calc(var(--radius-card) - var(--rule-hair));
+    background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 0%), oklch(var(--lt) / 0.75), oklch(var(--lt) / 0.25) 40%, oklch(var(--lt) / 0));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+    transition: opacity var(--dur-long) var(--ease-out); }
+  .contrib__card::after { content: none; } /* border: 0, no rim to light */
+}
+.card.is-lit::before, .card.is-lit::after { opacity: 1; transition-duration: var(--dur-short); } /* the light comes on quickly and dies away slower */
+.shot, .phones, .tile__art, .aside__mark { position: relative; z-index: calc(var(--z-base) + 1); } /* pictures sit above the pointer glow, so it lights the card, not their shadows */
+:is(.tile, .aside, .pair__item) > :is(h3, p, ul, div) { position: relative; z-index: calc(var(--z-base) + 1); } /* and the text above the pictures' shadows, which reach the title on a phone */
 .plate { padding: var(--space-lg); border-radius: var(--radius-card); }
 
 /* Screens sit a little askew inside their card and pop forward when the card is pointed at, as on the earlier site. */
-.shot img, .tile__art img, .phones img { transition: transform var(--dur-long) var(--ease-out); }
-.shot img { transform: rotate(-2.5deg); border-radius: var(--space-xs); box-shadow: 0 var(--space-md) var(--space-xl) var(--color-night); }
+.shot img, .tile__art img, .phones img { transition: transform var(--dur-long) var(--ease-out), translate var(--dur-long) var(--ease-out); }
+/* The media on a card is a layer of its own, with a strong resting shadow. On hover it lifts off the surface and drifts
+   against the pointer (--px/--py, -0.5 to 0.5, from home.js), so the card reads in depth. */
+.card:is(:hover, :focus-within) .shot img { translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -14px - 3px); }
+.card:is(:hover, :focus-within) .phones img { translate: calc(var(--px, 0) * -8px) calc(var(--py, 0) * -8px); }
+.card:is(:hover, :focus-within) .phones img:nth-child(2) { translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -16px); } /* the middle phone sits nearest */
+.tile__art { margin: var(--space-md); /* room inside the card so its shadow is not clipped by the card edge */ border-radius: calc(var(--radius-card) - var(--space-xs)); box-shadow: var(--e-media); transition: translate var(--dur-long) var(--ease-out); }
+.card:is(:hover, :focus-within) .tile__art { translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -10px - 4px); }
+.lift__media .tile__art { margin: 0; }
+.aside__mark { border-radius: 23.4%; /* the icons' own corner: rx 60 on 256 */ box-shadow: var(--e-media); /* the icon itself, with only the faint ring --e-media carries */ transition: transform var(--dur-spring) var(--ease-spring), translate var(--dur-long) var(--ease-out); }
+.card:is(:hover, :focus-within) .aside__mark { transform: translateY(-4px) rotate(-5deg) scale(1.06); translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -10px); } /* the icon is a small card of its own */
+@media (prefers-reduced-motion: reduce) { .card .shot img, .card .phones img, .card .tile__art, .card .aside__mark { translate: none !important; } .card:is(:hover, :focus-within) .aside__mark { transform: none; } }
+.shot img { transform: rotate(-2.5deg); border-radius: var(--space-xs); box-shadow: var(--e-media); }
 .card:hover .shot img, .card:focus-within .shot img { transform: scale(1.08) translate(-1%, -2%); }
 .tile__art img { transform: scale(1.02); }
 .card:hover .tile__art img, .card:focus-within .tile__art img { transform: scale(1.12) rotate(-1.5deg) translate(-1.5%, -1.5%); }
@@ -214,6 +267,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 .hero__text { display: grid; gap: var(--space-md); max-width: min(calc(30rem + (1rem - 16px) * 19), 33rem); }
 .hero h1 { max-width: none; font-size: min(calc(var(--text-display-s) + (1rem - 16px) * 2.4), 3.5rem); font-weight: 500; }
 .hero__role { color: var(--color-accent-2); font: 500 var(--text-title)/1.25 var(--font-body); }
+@media (max-width: 40rem) { .hero__role { text-shadow: 0 0 3px var(--color-night), 0 0 12px color-mix(in oklab, var(--color-night) 85%, transparent); } } /* on phones the web's teal haze sits right behind it: a dark halo keeps it at 4.5:1 */
 .hero .lead { color: var(--color-ink-2); }
 .does { display: grid; gap: var(--space-sm); margin: var(--space-xs) 0; padding: var(--space-md) 0; list-style: none; border-block: var(--rule-hair) solid color-mix(in oklab, var(--color-muted) 24%, transparent); }
 .does li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); color: var(--color-ink-2); }
@@ -230,8 +284,42 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 /* The agent-plugin cards (waymark, Morpheus): wider and shorter than an aside, with the mark beside the text; stacked again on a phone */
 #waymark .aside { max-width: var(--tile); grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-md); }
 #waymark .aside + .aside { margin-top: var(--space-md); }
+/* Contributions are side work, so they sit as small link chips that wrap into rows as more are added. */
+.contribs { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(1.1rem + var(--space-md)) var(--space-sm); max-width: var(--tile); margin: 0 auto; padding: 0 0 calc(var(--space-md) + var(--push-room, 0px)); list-style: none; transition: padding-bottom 600ms cubic-bezier(0.22, 1, 0.36, 1) 150ms; } /* --push-room: home.js makes room for an open card and the pills it pushed down */
+/* A pill holds the name and one line. Hover or focus grows that same surface into a card, wiping it open
+   sideways and down from the pill's corner (a clip, so nothing around it moves). Alternate pills open leftward. */
+.contrib { --pill-w: 16rem; --pill-h: 3.5rem; --open: 26rem; position: relative; width: var(--pill-w); height: var(--pill-h); border-radius: calc(var(--pill-h) / 2); outline-offset: 3px; filter: drop-shadow(0 2px 3px oklch(0% 0 0 / 0.4)) drop-shadow(0 10px 18px oklch(0% 0 0 / 0.32)); }
+.contrib { translate: var(--push-x, 0px) calc(var(--zig, 0px) + var(--push-y, 0px)); transition: translate 300ms var(--ease-out) 120ms; } /* neighbours pushed aside by home.js */
+.contribs:has(.contrib:is(:hover, :focus-visible, :has(:focus-visible)):not(.is-shut)) .contrib { transition: translate 600ms cubic-bezier(0.22, 1, 0.36, 1) 150ms; } /* they move with the card that opens */
+/* Loose, uneven spacing: each pill drops and shifts by its own small amount. The row gap stays larger than the
+   biggest drop, so two pills never touch. */
+.contrib:nth-child(4n+2) { --zig: 1.1rem; margin-inline-start: 0.6rem; }
+.contrib:nth-child(4n+3) { --zig: 0.4rem; margin-inline-start: 0.2rem; }
+.contrib:nth-child(4n) { --zig: 0.8rem; margin-inline-start: 0.9rem; }
+.contribs:has(> :nth-child(5)) .contrib { --pill-w: 14rem; } /* more pills than fit: they shrink to make room */
+.contribs:has(> :nth-child(7)) .contrib { --pill-w: 12rem; --pill-h: 3.25rem; }
+.contrib__card { position: absolute; inset: 0 auto auto 0; z-index: 1; display: grid; width: min(var(--open), calc(100vw - 2 * var(--gutter, 1rem))); padding: 0; border: 0; box-shadow: none; overflow: visible; clip-path: inset(0 calc(100% - var(--pill-w)) calc(100% - var(--pill-h)) 0 round calc(var(--pill-h) / 2)); transition: clip-path 300ms cubic-bezier(0.55, 0, 0.75, 0.3) 120ms; }
+.contrib:nth-child(even) .contrib__card { inset: 0 0 auto auto; clip-path: inset(0 0 calc(100% - var(--pill-h)) calc(100% - var(--pill-w)) round calc(var(--pill-h) / 2)); }
+.contrib:nth-child(even) .contrib__head { margin-inline-start: auto; }
+.contrib:is(:hover, :focus-visible, :has(:focus-visible)):not(.is-shut) { z-index: 3; } /* the pill's drop shadow is a filter, so it follows the card as the clip opens */
+.contrib:is(:hover, :focus-visible, :has(:focus-visible)):not(.is-shut) .contrib__card { clip-path: inset(0 0 0 0 round var(--space-md)); transition: clip-path 600ms cubic-bezier(0.22, 1, 0.36, 1) 150ms; } /* 150ms of rest first, so a passing pointer doesn't open it */
+.contribs:has(.contrib:is(:hover, :focus-visible, :has(:focus-visible)):not(.is-shut)) { position: relative; z-index: var(--z-raised, 5); } /* the reveal makes the list its own layer, so the next section's heading would sit over an open card and take its clicks */
+/* While a card unfolds, the part its clip hasn't reached can't be hovered, so a pointer heading for a button
+   would close it. This invisible area covers the finished card from the first moment of hover. */
+.contrib:is(:hover, :focus-visible, :has(:focus-visible)):not(.is-shut)::after { content: ""; position: absolute; inset: 0 auto auto 0; z-index: 0; width: var(--card-w, var(--open)); height: var(--card-h, 18rem); }
+.contrib:nth-child(even):is(:hover, :focus-visible, :has(:focus-visible))::after { inset: 0 0 auto auto; }
+.contrib__head { display: grid; align-content: center; width: var(--pill-w); height: var(--pill-h); margin: 0; padding: 0 var(--space-lg); }
+.contrib__name { font-size: var(--text-sm); font-weight: 500; }
+.contrib__what { overflow: hidden; color: var(--color-muted); font-size: var(--text-xs); text-overflow: ellipsis; white-space: nowrap; }
+.contrib__more > div { display: grid; gap: var(--space-sm); padding: 0 var(--space-lg) var(--space-lg); font-size: var(--text-sm); }
+.contrib__more p:not(.actions), .contrib__more .actions { opacity: 0; translate: 0 var(--space-xs); transition: opacity 180ms var(--ease-out), translate 180ms var(--ease-out); }
+.contrib:is(:hover, :focus-visible, :has(:focus-visible)):not(.is-shut) .contrib__more p:not(.actions) { opacity: 1; translate: 0 0; transition: opacity 420ms var(--ease-out) 330ms, translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 330ms; }
+.contrib:is(:hover, :focus-visible, :has(:focus-visible)):not(.is-shut) .contrib__more .actions { opacity: 1; translate: 0 0; transition: opacity 420ms var(--ease-out) 390ms, translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 390ms; }
+.contrib__more .actions { gap: var(--space-xs); margin: 0; }
+@media (max-width: 40rem) { .contrib, .contribs:has(> :nth-child(5)) .contrib, .contribs:has(> :nth-child(7)) .contrib { --pill-w: 100%; width: 100%; } .contrib:nth-child(n) { --zig: 0px; margin-inline-start: 0; } .contribs { row-gap: var(--space-sm); } .contrib__card, .contrib:nth-child(even) .contrib__card { inset: 0 auto auto 0; width: 100%; } .contrib:nth-child(even) .contrib__head { margin-inline-start: 0; } .contrib__head { width: 100%; } } /* phones: one pill per row, opening downward */
+@media (prefers-reduced-motion: reduce) { .contribs, .contrib, .contribs:has(.contrib:is(:hover, :focus-visible, :has(:focus-visible)):not(.is-shut)) .contrib, .contrib__card, .contrib:is(:hover, :focus-visible, :has(:focus-visible)):not(.is-shut) .contrib__card { transition: none; } .contrib__more p:not(.actions), .contrib__more .actions, .contrib:is(:hover, :focus-visible, :has(:focus-visible)):not(.is-shut) .contrib__more :is(p, .actions) { translate: none; transition: opacity 150ms linear !important; } } /* beats base.css's 0.01ms kill: the fade stays */
 #waymark .aside > * { grid-column: 2; }
-#waymark .aside__mark { grid-column: 1; grid-row: 1 / span 4; width: 3rem; height: 3rem; }
+#waymark .aside__mark { grid-column: 1; grid-row: 1 / span 4; width: 3.5rem; height: 3.5rem; }
 @media (max-width: 40rem) { #waymark .aside { grid-template-columns: minmax(0, 1fr); } #waymark .aside > *, #waymark .aside__mark { grid-column: 1; grid-row: auto; } }
 html:not(.webgl) .panel__text { max-width: none; }
 
@@ -245,7 +333,7 @@ html:not(.webgl) .panel__text { max-width: none; }
 .facts > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-lg); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--color-bone) 16%, transparent); }
 .facts > :last-child { border-bottom: 0; }
 .facts dt { font-weight: 500; }
-.facts dd { margin: 0; color: var(--color-ink-2); }
+.facts dd { margin: 0; color: var(--color-ink-2); text-wrap: pretty; }
 
 /* Products and creative coding: one column of cards on the left, the web beside them */
 .products { padding-block: var(--section-gap); }
@@ -266,16 +354,20 @@ html:not(.webgl) .panel__text { max-width: none; }
 .pair__item .shot { padding: var(--space-xs); }
 .shot--tall { border-radius: calc(var(--radius-card) - var(--space-xs)); }
 /* A project whose picture is its mark, not a screen: the mark sits upright and smaller. */
-.shot--mark img { width: 58%; transform: none; box-shadow: none; }
+.shot--mark img { width: 58%; transform: none; box-shadow: none; filter: drop-shadow(0 2px 3px oklch(var(--sh) / 0.5)) drop-shadow(0 10px 18px oklch(var(--sh) / 0.4)); transition: transform var(--dur-long) var(--ease-out); }
 .card:hover .shot--mark img, .card:focus-within .shot--mark img { transform: scale(1.1) rotate(-4deg); }
 .feature__text h2 { font-size: var(--text-title); line-height: 1.2; }
 .feature__text .figures dd { font-size: var(--text-section); }
 .shot:focus-visible, .phones:focus-visible, .tile__art:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .pair { display: grid; gap: var(--gap-columns); margin-top: var(--gap-columns); }
+.pair--lead { margin: 0 0 var(--gap-columns); } /* Handoff leads the section, so the gap goes below it */
 .pair__item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-content: start; gap: var(--space-xs) var(--space-lg); padding: var(--space-lg); font-size: var(--text-sm); }
 .pair__item > :first-child { grid-row: 1 / span 6; }
+.pair__item > .card-actions { grid-column: 1 / -1; margin-top: var(--space-xs); } /* the buttons run along the card's foot, not squeezed into the text column */
 .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); align-self: center; }
-.phones img { border-radius: calc(var(--radius-card) - var(--space-xs)); }
+.phones img { border-radius: calc(var(--radius-card) - var(--space-xs)); box-shadow: var(--e-media); }
+/* Screens and logos float on the card itself, each with its own shadow, instead of sitting on the slot's stand-in panel. */
+.shot[data-slot] { overflow: visible; background: none; }
 
 .tiles { display: grid; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
 .tile__art { position: relative; display: block; overflow: hidden; background: var(--color-night); }
@@ -289,7 +381,7 @@ html:not(.webgl) .panel__text { max-width: none; }
 .film-play:hover { border-color: var(--color-ink); background: var(--color-night); }
 .film-play:active { color: var(--color-muted); }
 @media (pointer: coarse) { .film-play { min-height: 44px; } }
-.film { width: min(92vw, 64rem); max-width: none; max-height: none; padding: 0; overflow: visible; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-night); color: var(--color-ink); }
+.film { width: min(92vw, 64rem); max-width: none; max-height: none; padding: 0; overflow: visible; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-night); color: var(--color-ink); box-shadow: var(--e4); }
 .film::backdrop { background: color-mix(in oklab, var(--color-night) 84%, transparent); }
 .film video { display: block; width: 100%; height: auto; max-height: 86dvh; border-radius: inherit; background: var(--color-night); }
 .film iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 86dvh; border: 0; border-radius: inherit; background: var(--color-night); }
@@ -298,7 +390,7 @@ html:not(.webgl) .panel__text { max-width: none; }
 .sound { display: grid; align-items: center; padding-block: var(--section-gap-s); }
 .sound > .container { display: grid; gap: var(--space-lg); }
 .sound__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); }
-.sound__time { color: var(--color-accent); font: 600 var(--text-section)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.sound__time { color: var(--color-accent-2); font: 600 var(--text-section)/1 var(--font-display); letter-spacing: var(--tracking-display); }
 .sound__text { display: grid; gap: var(--space-sm); max-width: var(--tile); }
 .sound__player { width: 100%; max-width: 28rem; min-height: 44px; }
 .sound__still { grid-column: 1 / -1; width: 100%; }
@@ -325,9 +417,9 @@ html:not(.webgl) .panel__text { max-width: none; }
 .who { display: grid; gap: var(--space-md); margin: 0; }
 .who dt { font-weight: 500; }
 .who dd { margin: 0; color: var(--color-ink-2); }
-.social { display: grid; margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-bone) 18%, transparent); }
+.social { display: grid; margin: 0; padding: 0; list-style: none; }
 /* Each row is a link: a faint arrow says so at rest, and the row lights, slides and wakes its icon when pointed at. */
-.social a { display: flex; align-items: center; gap: var(--space-sm); min-height: 44px; margin-inline: calc(-1 * var(--space-sm)); padding-inline: var(--space-sm); border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--color-bone) 18%, transparent); border-radius: var(--space-xs); color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: none; transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.social a { display: flex; align-items: center; gap: var(--space-sm); min-height: 44px; margin-inline: calc(-1 * var(--space-sm)); padding-inline: var(--space-sm); border-radius: var(--space-xs); color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: none; transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
 .social b { transition: translate var(--dur-long) var(--ease-hop); }
 .social .icon { transition: transform var(--dur-long) var(--ease-hop), color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out); }
 .social .social__go { width: 1em; height: 1em; opacity: 0.4; }
@@ -378,7 +470,7 @@ html:not(.webgl) .panel__text { max-width: none; }
 
 /* A button's icon bobs just after the button lands. */
 @media (prefers-reduced-motion: no-preference) {
-  .btn:hover .icon, .social a:hover .icon:first-child, .copy-code:hover .icon { animation: bob 560ms var(--ease-out) 140ms both; }
+  .btn:hover .icon, .social a:hover .icon:first-child, .copy-code.is-copied .icon { animation: bob 560ms var(--ease-out) 140ms both; }
   .dock .icon.is-arriving { animation: bob 560ms var(--ease-out) both; } /* on a case study, before Work turns into the project */
   @keyframes bob { 0%, 100% { transform: none; } 30% { transform: translateY(-4px) rotate(-12deg); } 60% { transform: translateY(1px) rotate(5deg); } 80% { transform: translateY(-1px) rotate(-2deg); } }
 }
