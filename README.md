@@ -40,6 +40,7 @@ Harvey Rayhanson’s portfolio: AI systems, product design, creative code and so
 | **Virtual Theremin** | A webcam instrument that maps hand movement to vocals, bass, and finger-tap drums. Loop a bar, change the key and voice, and record your take. | [Project](https://rayhanson.tech/projects/virtual-theremin/) · [Live experience](https://virtual-theremin.rayhanson.tech/) |
 | **Wasp Dodge+** | A survival game built around a simple challenge: guide a wasp through moving circles and stay in play for as long as possible. | [Project](https://rayhanson.tech/projects/wasp-dodge/) · [Live experience](https://wasp-dodge.rayhanson.tech/) |
 | **waymark** | A Claude Code mod that shows a project’s progress in one line above the prompt, counted from local tickets or a checklist, and asks Claude to keep the plan current. | [Case study](https://rayhanson.tech/projects/waymark/) · [Repository](https://github.com/Rayhanson-Git/waymark) |
+| **Morpheus** | A Hermes Agent plugin that re-reads recent conversations once a day and proposes the few facts worth keeping, each with the sentence it came from, and saves only the ones you approve. | [Case study](https://rayhanson.tech/projects/morpheus/) · [Repository](https://github.com/Rayhanson-Git/hermes-morpheus) |
 | **Tesseract MCP** (side contribution) | One merged pull request to Taimoor’s memory server for AI agents: atomic create-only writes and per-agent identity. | [Summary](https://rayhanson.tech/projects/tesseract/) · [Pull request](https://github.com/DeepExtrema/tesseract/pull/21) |
 
 ## The experience
@@ -86,6 +87,7 @@ Open [localhost:8080](http://localhost:8080). You can also open `index.html` dir
 | `projects/enigma/` | Enigma MCP case study, with install steps |
 | `projects/stanza/` | Stanza case study, with the style frames and build steps |
 | `projects/waymark/` | waymark case study, with how it works and install steps |
+| `projects/morpheus/` | Morpheus case study, with how a fact is found and install steps |
 | `projects/tesseract/` | A short page on one contribution to another author’s project |
 | `projects/jimbro/` | Unified gym companion case study, inspiration, project origins and working-app previews |
 | `projects/gymlog/` | Case study and working prototype |

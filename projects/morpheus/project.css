@@ -1,0 +1,36 @@
+/* Morpheus's own pieces. The shell comes from the shared case-study styles; the cub's periwinkle and gold stay inside its pictures. */
+
+.mp-map { margin: 0; }
+.mp-map img { display: block; width: 100%; height: auto; }
+.mp-map figcaption { margin-top: var(--space-sm); }
+.project-meta dd { text-wrap: balance; }
+/* The subtitle's second line wraps into even halves, never one or two stranded words */
+.mp-balance { display: inline-block; text-wrap: balance; }
+.mp-intro { max-width: 38rem; color: var(--color-ink-2); }
+/* Command blocks sit straight in the tile here, not in a list item, so the tile must let them scroll instead of widening */
+.case-copy > * { min-width: 0; }
+.case-copy h3 { margin-top: var(--space-sm); }
+.case-copy h3:first-child { margin-top: 0; }
+/* The command and credit lists sit inside a tile already, so they line up with the text around them */
+.case-copy .facts { padding-inline: 0; }
+
+/* Short code in running text stays on one line, so a path or a command never splits */
+:is(.case-copy p, .facts dd, .decision p, .mp-intro) code { white-space: nowrap; }
+/* The copy button sits in a strip above the first line instead of over it */
+.code pre { padding-top: calc(var(--space-xs) * 2 + 28px); padding-right: var(--space-md); }
+@media (pointer: coarse) { .code pre { padding-top: calc(var(--space-xs) * 2 + 44px); } }
+
+/* The walk-through under a full-width picture: two columns of text on a wide screen, one on a phone */
+.mp-walk { display: block; columns: 2 22rem; column-gap: var(--gap-columns); }
+.mp-walk > * { margin: 0 0 var(--space-md); }
+.mp-walk > :last-child { margin-bottom: 0; }
+.mp-walk > :is(.lead, .flow-strip) { column-span: all; }
+.mp-walk > .flow-strip { margin-top: var(--space-sm); }
+.mp-walk > p:not([class]) { break-inside: avoid; }
+
+/* Six cards per grid here: a wider minimum keeps them in even rows of three, two or one */
+.decision-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(20rem, 30%)), 1fr)); }
+
+@media (min-width: 46.01rem) {
+  .mp-map ~ .facts > div, .mp-walk ~ .facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); }
+}
