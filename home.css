@@ -210,9 +210,10 @@ body::after { content: ""; position: fixed; inset: 0; z-index: calc(-1 * var(--z
 
 /* Cards tilt toward the pointer and light up under it */
 .card { position: relative; overflow: hidden; border-radius: var(--radius-card); transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
-.card::before { content: ""; position: absolute; inset: 0; z-index: var(--z-base); pointer-events: none; opacity: 0; background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--color-ice) 26%, transparent), transparent 70%); transition: opacity var(--dur-short) var(--ease-out); }
+.card::before { content: ""; position: absolute; inset: 0; z-index: var(--z-base); pointer-events: none; opacity: 0; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--color-ice) 26%, transparent), transparent 70%); transition: opacity var(--dur-short) var(--ease-out); }
 .card.is-lit { border-color: color-mix(in oklab, var(--color-ice) 70%, transparent); }
 .card.is-lit::before { opacity: 1; }
+.shot, .phones, .tile__art, .aside__mark { position: relative; z-index: calc(var(--z-base) + 1); } /* pictures sit above the pointer glow, so it lights the card, not their shadows */
 .plate { padding: var(--space-lg); border-radius: var(--radius-card); }
 
 /* Screens sit a little askew inside their card and pop forward when the card is pointed at, as on the earlier site. */
