@@ -4,8 +4,8 @@
 .listings a { min-width: 0; max-width: 100%; }
 .listings img { display: block; width: 25rem; max-width: 100%; height: auto; }
 
-/* The list of 2.0 parts sits inside a tile already, so it lines up with the text around it */
-#modes .facts { padding-inline: 0; }
+/* These lists sit inside a tile already, so they line up with the text around them */
+:is(#new, #modes, #privacy) .facts { padding-inline: 0; }
 
 /* The Lite command sits in the tile, not in a step list, so its long line scrolls inside its own box on a phone */
 #install .case-copy > * { min-width: 0; }
